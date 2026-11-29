@@ -40,6 +40,73 @@
     if (/\/offer(\.html)?$/.test(location.pathname)) l.classList.add("on");
   });
 
+  // clean header (2026-11-25): one row — brand · main links · "more" · sell button · Telegram · theme; a menu on phones
+  (function () {
+    var bar = document.querySelector(".topbar .wrap"), nav = bar && bar.querySelector(".nav"), acts = bar && bar.querySelector(".top-actions");
+    if (!nav || !acts) return;
+    var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+    var is = function (h) { var x = h.replace(/\.html$/, "").replace(/\/$/, "") || "/"; return x === path; };
+    var MAIN = [["/search", "البحث"], ["/dashboard", "الحجوزات"], ["/maps", "الخرائط"]];
+    var MORE = [["/about", "عنّي"], ["/faq.html", "الأسئلة الشائعة"]];
+    var SELL = ["/offer.html", "بيع قطعتك"];
+    var link = function (x) { return '<a href="' + x[0] + '"' + (is(x[0]) ? ' class="on"' : "") + ">" + x[1] + "</a>"; };
+    var moreOn = MORE.some(function (x) { return is(x[0]); });
+    nav.classList.add("ag-nav");
+    nav.innerHTML = MAIN.map(link).join("") +
+      '<div class="ag-more"><button type="button" class="ag-more-b' + (moreOn ? " on" : "") + '" aria-haspopup="true" aria-expanded="false">المزيد <span aria-hidden="true">▾</span></button>' +
+      '<div class="ag-more-m" role="menu">' + MORE.map(link).join("") + "</div></div>";
+    var tg = acts.querySelector(".tg-btn");
+    var cta = document.createElement("a");
+    cta.className = "ag-cta" + (is(SELL[0]) ? " on" : ""); cta.href = SELL[0]; cta.textContent = SELL[1];
+    acts.insertBefore(cta, acts.firstChild);
+    if (tg) tg.classList.add("ag-tg");
+    var burger = document.createElement("button");
+    burger.type = "button"; burger.className = "ag-burger"; burger.setAttribute("aria-label", "القايمة"); burger.setAttribute("aria-expanded", "false");
+    burger.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    acts.appendChild(burger);
+    var panel = document.createElement("div");
+    panel.className = "ag-panel"; panel.hidden = true;
+    panel.innerHTML = [["/", "الرئيسية"]].concat(MAIN).map(link).join("") +
+      '<a class="ag-panel-sell" href="' + SELL[0] + '">💰 ' + SELL[1] + "</a>" + MORE.map(link).join("") +
+      '<a class="ag-panel-tg" href="https://t.me/BEITALWATANAG" target="_blank" rel="noopener">قناة التليجرام</a>';
+    bar.parentNode.insertBefore(panel, bar.nextSibling);
+    var mb = nav.querySelector(".ag-more-b"), mm = nav.querySelector(".ag-more-m");
+    mb.onclick = function (e) { e.stopPropagation(); var o = !mm.classList.contains("open"); mm.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); };
+    burger.onclick = function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; burger.setAttribute("aria-expanded", !panel.hidden); burger.classList.toggle("on", !panel.hidden); };
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".ag-more")) { mm.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); }
+      if (!e.target.closest(".ag-panel") && !e.target.closest(".ag-burger")) { panel.hidden = true; burger.classList.remove("on"); burger.setAttribute("aria-expanded", "false"); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { mm.classList.remove("open"); panel.hidden = true; burger.classList.remove("on"); } });
+    var st = document.createElement("style");
+    st.textContent =
+      ".topbar .wrap{flex-wrap:nowrap!important;height:64px!important;padding-top:0!important;padding-bottom:0!important;gap:14px!important}" +
+      ".topbar .nav.ag-nav{order:0!important;width:auto!important;margin:0 0 0 0!important;margin-inline-start:18px!important;background:none!important;border:0!important;padding:0!important;gap:2px!important;overflow:visible!important;display:flex!important;align-items:center}" +
+      ".topbar .nav.ag-nav>a,.ag-more-b{position:relative;flex:none!important;font:inherit;font-size:14.5px!important;font-weight:600!important;color:var(--ink-2,#4A5873)!important;background:none!important;border:0;border-radius:10px!important;padding:8px 12px!important;text-decoration:none;cursor:pointer;white-space:nowrap}" +
+      ".topbar .nav.ag-nav>a:hover,.ag-more-b:hover{color:var(--ink,#0B1F3F)!important;background:var(--surface-2,#F8FAFC)!important}" +
+      ".topbar .nav.ag-nav>a.on,.ag-more-b.on{color:var(--ink,#0B1F3F)!important;font-weight:800!important}" +
+      ".topbar .nav.ag-nav>a.on::after,.ag-more-b.on::after{content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:var(--gold,#B8912F)}" +
+      ".ag-more{position:relative}.ag-more-b span{font-size:11px;opacity:.7}" +
+      ".ag-more-m{display:none;position:absolute;top:calc(100% + 8px);inset-inline-start:0;min-width:190px;background:var(--surface,#fff);border:1px solid var(--line,#E3E8EF);border-radius:14px;padding:6px;box-shadow:0 14px 34px -12px rgba(11,31,63,.28);z-index:60}" +
+      ".ag-more-m.open{display:block}" +
+      ".ag-more-m a{display:block;padding:9px 12px;border-radius:10px;color:var(--ink,#0B1F3F);text-decoration:none;font-size:14.5px;font-weight:600}" +
+      ".ag-more-m a:hover,.ag-more-m a.on{background:var(--gold-soft,#F7F0DE)}" +
+      ".ag-cta{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;background:var(--gold,#B8912F);color:#fff!important;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}" +
+      ".ag-cta:hover{filter:brightness(1.06)}.ag-cta.on{background:var(--ink,#0B1F3F)}" +
+      ".topbar .tg-btn.ag-tg{width:38px;padding:0!important;justify-content:center;flex:none}.topbar .tg-btn.ag-tg span{display:none!important}" +
+      ".ag-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line,#E3E8EF);background:var(--surface,#fff);color:var(--ink,#0B1F3F);place-items:center;cursor:pointer;flex:none}" +
+      ".ag-burger.on{border-color:var(--gold,#B8912F)}" +
+      ".ag-panel{position:sticky;top:64px;z-index:19;background:var(--surface,#fff);border-bottom:1px solid var(--line,#E3E8EF);box-shadow:0 18px 30px -18px rgba(11,31,63,.35);padding:8px 16px 14px;display:grid;gap:2px}" +
+      ".ag-panel[hidden]{display:none}" +
+      ".ag-panel a{display:block;padding:11px 12px;border-radius:12px;color:var(--ink,#0B1F3F);text-decoration:none;font-size:16px;font-weight:600}" +
+      ".ag-panel a.on{background:var(--surface-2,#F8FAFC);font-weight:800}" +
+      ".ag-panel a.ag-panel-sell{background:var(--gold,#B8912F);color:#fff;font-weight:800;margin:6px 0}" +
+      ".ag-panel a.ag-panel-tg{color:#229ED9;font-weight:800}" +
+      "@media (max-width:1060px){.topbar .brand small{display:none}}" +
+      "@media (max-width:900px){.topbar .nav.ag-nav{display:none!important}.ag-cta{display:none}.ag-burger{display:grid}.topbar .wrap{height:60px!important}.ag-panel{top:60px}.topbar .live{display:none!important}}";
+    document.head.appendChild(st);
+  })();
+
   // short label on phones so all five tabs fit
   var mq = window.matchMedia("(max-width:1320px)");
   function labels() {
