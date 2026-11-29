@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اعرض أرضك بسرية | أحمد جاب الله — المرحلة 11</title>
-<meta name="description" content="عندك قطعة في المرحلة 11 عايز تبيعها؟ اعرضها بسرية تامة — بيانات قطعتك مش بتتنشر، وأحمد جاب الله بس اللي بيشوفها.">
+<title>اعرض أرضك بسرية | أحمد جاب الله — بيت الوطن كل المراحل</title>
+<meta name="description" content="عندك قطعة في بيت الوطن عايز تبيعها — في المرحلة 11 أو أي مرحلة قبلها؟ اعرضها بسرية تامة: بيانات قطعتك مش بتتنشر، وأحمد جاب الله بس اللي بيشوفها.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.png">
 <script>
@@ -87,6 +87,7 @@ select:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gol
 .money input{flex:1}
 .cur{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
 .cur button{border:0;background:var(--surface-2);color:var(--ink-2);font:inherit;font-weight:800;padding:0 14px;cursor:pointer}
+.cur .egp{display:grid;place-items:center;padding:0 14px;font-weight:800;color:var(--ink-2);background:var(--surface-2);white-space:nowrap}
 .cur button.on{background:var(--ink);color:var(--surface)}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.7;color:var(--ink-2);background:var(--gold-soft);border-radius:12px;padding:12px 14px}
 .consent input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--ink)}
@@ -97,7 +98,27 @@ select:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gol
 .done .big{font-size:46px}
 .done h2{margin:6px 0;font-size:22px;font-weight:900}
 .done p{color:var(--ink-2);margin:0 0 14px}
-input.hp{position:absolute;left:0;top:0;width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.phases{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ph{position:relative;display:flex;flex-direction:column;gap:3px;min-height:74px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface-2);padding:12px 14px;cursor:pointer;text-align:start;font:inherit;color:var(--ink)}
+.ph b{font-size:16px;font-weight:900}
+.ph small{color:var(--ink-3);font-size:12.5px;line-height:1.5}
+.ph.on{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 18%,transparent)}
+.ph.on::after{content:"✓";position:absolute;top:10px;inset-inline-end:12px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900}
+.oldsel{display:none;margin-top:2px}
+.oldsel.show{display:block}
+.oldsel .chips{display:flex;flex-wrap:wrap;gap:8px}
+.oldsel .chips button{height:40px;min-width:54px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.oldsel .chips button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.oldsel .chips .wide{min-width:auto}
+.pane{display:none;flex-direction:column;gap:16px}
+.pane.show{display:flex}
+.note{font-size:13.5px;color:var(--ink-2);background:var(--surface-2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;line-height:1.7}
+.opt{color:var(--ink-3);font-weight:500;font-size:13px}
+textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:16px;padding:10px 14px;outline:none;resize:vertical}
+textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:560px){.row3{grid-template-columns:1fr 1fr}.row3>:first-child{grid-column:1/-1}.ph{min-height:68px;padding:10px 12px}}
+input.hp{display:none!important}
 .privacy-link{color:var(--ink);font-weight:700}
 @media (max-width:560px){.hero h1{font-size:22px}.row2{grid-template-columns:1fr}form.card,.hero{padding:18px}}
 footer{border-top:1px solid var(--line);background:var(--surface);margin-top:28px}
@@ -143,7 +164,7 @@ footer .cta a{text-decoration:none;border-radius:999px;padding:8px 16px;font-wei
   <section class="card hero">
     <div class="lock">🔒</div>
     <h1>عندك قطعة عايز تبيعها؟ اعرضها بسرية</h1>
-    <p>اختار قطعتك، واكتب الأوفر اللي عايزه ورقمك — وأنا هتواصل معاك على الخاص. كل بيانات القطعة (المساحة والمقدم) عندي، مش محتاج تكتب حاجة تانية.</p>
+    <p>في <b>أي مرحلة من بيت الوطن</b> — من الأولى لحد الـ11. اختار المرحلة، واكتب بيانات قطعتك والأوفر اللي عايزه ورقمك، وأنا هتواصل معاك على الخاص.</p>
     <ul class="trust">
       <li><span class="ck">✔</span><span>بيانات قطعتك ورقمك <b>مش بتتنشر في أي مكان</b> — لا على الموقع ولا على القناة.</span></li>
       <li><span class="ck">✔</span><span>أحمد جاب الله بس اللي بيشوفها.</span></li>
@@ -152,29 +173,65 @@ footer .cta a{text-decoration:none;border-radius:999px;padding:8px 16px;font-wei
   </section>
 
   <form class="card" id="f" novalidate autocomplete="off">
-    <div class="step"><label for="city"><span class="num">1</span>المدينة والمنطقة</label>
+    <div class="step"><span class="lbl"><span class="num">1</span>القطعة في أنهي مرحلة؟</span>
+      <div class="phases" id="phases">
+        <button type="button" class="ph on" data-p="11"><b>المرحلة 11</b><small>اكتب رقم القطعة وبياناتها هتطلع لوحدها</small></button>
+        <button type="button" class="ph" data-p="old"><b>مرحلة سابقة</b><small>من الأولى لحد العاشرة وتكميليتها</small></button>
+      </div>
+      <div class="oldsel" id="oldsel">
+        <div class="hint" style="margin:4px 0 8px">اختار المرحلة:</div>
+        <div class="chips" id="oldchips"></div>
+      </div>
+    </div>
+
+    <div class="pane show" id="p11">
+    <div class="step"><label for="city"><span class="num">2</span>المدينة والمنطقة</label>
       <div class="row2">
         <select id="city" required><option value="">جاري التحميل…</option></select>
         <select id="zone" required disabled><option value="">اختار المدينة الأول</option></select>
       </div>
     </div>
 
-    <div class="step"><label for="block"><span class="num">2</span>المربع ورقم القطعة</label>
+    <div class="step"><label for="block"><span class="num">3</span>المربع ورقم القطعة</label>
       <div class="row2">
         <select id="block" disabled><option value="">المربع</option></select>
         <input type="text" id="plot" inputmode="numeric" placeholder="رقم القطعة" disabled>
       </div>
       <div class="plot" id="card"></div>
     </div>
+    </div>
 
-    <div class="step"><label for="over"><span class="num">3</span>الأوفر المطلوب</label>
-      <div class="money">
-        <input type="text" id="over" inputmode="numeric" placeholder="مثلاً 400,000">
-        <div class="cur" id="cur"><button type="button" data-c="EGP" class="on">جنيه</button><button type="button" data-c="USD">دولار</button></div>
+    <div class="pane" id="pold">
+      <div class="step"><label for="mCity"><span class="num">2</span>المدينة والمنطقة</label>
+        <div class="row2">
+          <select id="mCity"><option value="">اختار المدينة</option></select>
+          <input type="text" id="mZone" placeholder="المجاورة / المنطقة">
+        </div>
+        <input type="text" id="mCityOther" placeholder="اكتب اسم المدينة" style="display:none">
+      </div>
+      <div class="step"><label for="mPlot"><span class="num">3</span>بيانات القطعة</label>
+        <div class="row3">
+          <input type="text" id="mPlot" inputmode="numeric" placeholder="رقم القطعة">
+          <input type="text" id="mBlock" placeholder="الحرف / المربع">
+          <input type="text" id="mArea" inputmode="numeric" placeholder="المساحة م²">
+        </div>
+        <div class="money">
+          <input type="text" id="mPaid" inputmode="numeric" placeholder="المدفوع لحد دلوقتي (اختياري)">
+          <div class="cur" id="pcur"><button type="button" data-c="USD" class="on">دولار</button><button type="button" data-c="EGP">جنيه</button></div>
+        </div>
+        <textarea id="mFeat" maxlength="300" placeholder="مميزات أو ملاحظات (اختياري) — مثلاً: ناصية، على حديقة، واجهة قبلي، اتسلمت"></textarea>
+        <div class="note">📄 بيانات المراحل السابقة مش عندي على الموقع، فهراجعها معاك على الخاص من الكراسة أو خطاب التخصيص قبل ما أعرضها على أي مشتري.</div>
       </div>
     </div>
 
-    <div class="step"><label for="phone"><span class="num">4</span>رقمك للتواصل</label>
+    <div class="step"><label for="over"><span class="num">4</span>الأوفر المطلوب</label>
+      <div class="money">
+        <input type="text" id="over" inputmode="numeric" placeholder="مثلاً 400,000">
+        <div class="cur"><span class="egp">جنيه مصري</span></div>
+      </div>
+    </div>
+
+    <div class="step"><label for="phone"><span class="num">5</span>رقمك للتواصل</label>
       <div class="row2">
         <input type="tel" id="phone" inputmode="tel" placeholder="رقم الموبايل / الواتساب" dir="ltr" style="text-align:right">
         <input type="text" id="name" placeholder="الاسم (اختياري)">
@@ -213,7 +270,10 @@ const AR = { "٠":0,"١":1,"٢":2,"٣":3,"٤":4,"٥":5,"٦":6,"٧":7,"٨":8,"٩"
 const en = s => String(s || "").replace(/[٠-٩]/g, d => AR[d]);
 const fmt = n => Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
 const opt = (v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; return o; };
-let ZONES = [], found = null, currency = "EGP";
+let ZONES = [], found = null, currency = "EGP", phase = "11", oldPhase = "", paidCur = "USD";
+const OLD_PHASES = [["10c","10 تكميلية"],["10","10"],["9c","9 تكميلية"],["9","9"],["8c","8 تكميلية"],["8","8"],["7c","7 تكميلية"],["7","7"],["6","6"],["5","5"],["4","4"],["3","3"],["2","2"],["1","الأولى"],["?","مش متأكد"]];
+const BW_CITIES = ["القاهرة الجديدة","الشروق","العبور","العبور الجديدة","بدر","العاشر من رمضان","6 أكتوبر","أكتوبر الجديدة","حدائق أكتوبر","الشيخ زايد","15 مايو","السادات","برج العرب الجديدة","العلمين الجديدة","دمياط الجديدة","المنصورة الجديدة","الإسماعيلية الجديدة","بني سويف الجديدة","الفيوم الجديدة","المنيا الجديدة","ملوي الجديدة","أسيوط الجديدة","ناصر (غرب أسيوط)","سوهاج الجديدة","أخميم الجديدة","قنا الجديدة","طيبة الجديدة","أسوان الجديدة","توشكى الجديدة","الصالحية الجديدة"];
+const normCity = c => String(c || "").replace(/^مدينة\s+/, "").replace(/[أإآ]/g, "ا").replace(/ة$/, "ه").replace(/\s+/g, " ").trim();
 
 (async function init() {
   try {
@@ -222,7 +282,46 @@ let ZONES = [], found = null, currency = "EGP";
     const c = $("city"); c.innerHTML = ""; c.append(opt("", "اختار المدينة"));
     cities.forEach(x => c.append(opt(x, x)));
   } catch (e) { $("city").innerHTML = '<option value="">مقدرناش نحمّل المدن — حدّث الصفحة</option>'; }
+  fillOldCities();
 })();
+
+/* phase picker */
+OLD_PHASES.forEach(([v, t]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.textContent = t; if (t.length > 3) b.className = "wide"; $("oldchips").append(b); });
+$("phases").addEventListener("click", e => {
+  const b = e.target.closest(".ph"); if (!b) return;
+  phase = b.dataset.p; [...$("phases").children].forEach(x => x.classList.toggle("on", x === b));
+  $("oldsel").classList.toggle("show", phase === "old");
+  $("p11").classList.toggle("show", phase === "11");
+  $("pold").classList.toggle("show", phase === "old" && !!oldPhase);
+  check();
+});
+$("oldchips").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  oldPhase = b.dataset.v; [...$("oldchips").children].forEach(x => x.classList.toggle("on", x === b));
+  $("pold").classList.add("show"); check();
+  if (!$("mCity").value) setTimeout(() => $("mCity").focus({ preventScroll: true }), 50);
+});
+function fillOldCities() {
+  const seen = new Set(), list = [];
+  BW_CITIES.concat(ZONES.map(z => z.city)).forEach(c => { const k = normCity(c); if (c && !seen.has(k)) { seen.add(k); list.push(c); } });
+  list.sort((a, b) => a.localeCompare(b, "ar", { numeric: true }));
+  const m = $("mCity"); m.innerHTML = ""; m.append(opt("", "اختار المدينة"));
+  list.forEach(c => m.append(opt(c, c))); m.append(opt("__other", "مدينة تانية…"));
+}
+$("mCity").addEventListener("change", () => { const o = $("mCity").value === "__other"; $("mCityOther").style.display = o ? "block" : "none"; if (o) $("mCityOther").focus(); check(); });
+$("pcur").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  paidCur = b.dataset.c; [...$("pcur").children].forEach(x => x.classList.toggle("on", x === b));
+});
+["mArea", "mPaid"].forEach(id => $(id).addEventListener("input", () => {
+  const n = en($(id).value).replace(/[^\d]/g, ""); $(id).value = n ? Number(n).toLocaleString("en-US") : ""; check();
+}));
+["mCityOther", "mZone", "mPlot", "mBlock"].forEach(id => $(id).addEventListener("input", check));
+const mCity = () => $("mCity").value === "__other" ? $("mCityOther").value.trim() : $("mCity").value;
+const numOf = id => Number(en($(id).value).replace(/[^\d]/g, ""));
+function manualOk() {
+  return phase === "old" && oldPhase && mCity().length >= 2 && en($("mPlot").value).trim() && numOf("mArea") >= 50 && numOf("mArea") <= 100000;
+}
 
 $("city").addEventListener("change", () => {
   const z = $("zone"); z.innerHTML = ""; reset(true);
@@ -275,10 +374,6 @@ async function lookup() {
 
 function reset(clearPlot) { found = null; $("card").className = "plot"; if (clearPlot) { $("plot").value = ""; $("plot").disabled = true; } check(); }
 
-$("cur").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  currency = b.dataset.c; [...$("cur").children].forEach(x => x.classList.toggle("on", x === b));
-});
 $("over").addEventListener("input", () => {
   const n = en($("over").value).replace(/[^\d]/g, "");
   $("over").value = n ? Number(n).toLocaleString("en-US") : ""; check();
@@ -293,7 +388,8 @@ function phoneOk() {
 }
 function check() {
   const over = Number(en($("over").value).replace(/[^\d]/g, ""));
-  $("send").disabled = !(found && over > 0 && phoneOk() && $("consent").checked);
+  const plotOk = phase === "11" ? !!found : manualOk();
+  $("send").disabled = !(plotOk && over > 0 && phoneOk() && $("consent").checked);
 }
 
 $("f").addEventListener("submit", async e => {
@@ -302,10 +398,16 @@ $("f").addEventListener("submit", async e => {
   try {
     // bots: hidden field filled, or the form sent within 3 s of opening -> pretend it worked
     if ($("website").value || Date.now() - T0 < 3000) { $("f").style.display = "none"; $("done").style.display = "block"; return; }
-    const r = await fetch(SB + "rpc/submit_offer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+    const over = Number(en($("over").value).replace(/[^\d]/g, ""));
+    const body = phase === "11" ? {
       p_zone_id: Number($("zone").value), p_block: found.block || "", p_plot: String(found.plot_number),
-      p_overprice: Number(en($("over").value).replace(/[^\d]/g, "")), p_currency: currency,
-      p_phone: $("phone").value, p_name: $("name").value, p_consent: $("consent").checked }) });
+      p_overprice: over, p_currency: currency,
+      p_phone: $("phone").value, p_name: $("name").value, p_consent: $("consent").checked } : {
+      p_phase: oldPhase, p_city: mCity(), p_zone: $("mZone").value.trim(), p_block: $("mBlock").value.trim(),
+      p_plot: en($("mPlot").value).trim(), p_area: numOf("mArea"), p_paid: numOf("mPaid") || null, p_paid_currency: paidCur,
+      p_features: $("mFeat").value.trim(), p_overprice: over, p_currency: currency,
+      p_phone: $("phone").value, p_name: $("name").value, p_consent: $("consent").checked };
+    const r = await fetch(SB + (phase === "11" ? "rpc/submit_offer" : "rpc/submit_offer_old"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.ok) { $("f").style.display = "none"; $("done").style.display = "block"; window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     throw new Error(j.error || "حصلت مشكلة — جرّب تاني");
