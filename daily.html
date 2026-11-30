@@ -125,7 +125,7 @@ async function previousDay(day){
     if (wd !== 5 && wd !== 6 && !hol.has(s)) break;
   }
   const prev = d.toISOString().slice(0, 10);
-  const ch = await get(`plot_changes?select=plot_id&to_value=eq.unavailable&created_at=gte.${encodeURIComponent(cairoISO(prev, "10:00"))}&created_at=lt.${encodeURIComponent(cairoISO(day, "10:00"))}&limit=3000`);
+  const ch = await get(`plot_changes?select=plot_id&from_value=eq.available&to_value=eq.unavailable&created_at=gte.${encodeURIComponent(cairoISO(prev, "10:00"))}&created_at=lt.${encodeURIComponent(cairoISO(day, "10:00"))}&limit=3000`);
   const ago = Math.round((new Date(day) - new Date(prev)) / 864e5);
   return {rows: ch.map(c => ({city: String(c.plot_id).split("|")[0]})), label: ago === 1 ? "امبارح" : "آخر تخصيص (" + DAYS[new Date(prev + "T12:00:00Z").getUTCDay()] + ")"};
 }
