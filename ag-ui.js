@@ -1,6 +1,6 @@
 /* ag-ui.js — shared touches for every page (2026-11-08):
    1) the page menu fits on a phone (no hidden "الخرائط" / "عنّي")
-   2) a floating WhatsApp button on every page (search.html already has its own) */
+   2) a floating "ask the helper" button on every page (was WhatsApp until 2026-12-02) */
 (function () {
   var PHONE = "201009566779";
   var MSG = "مساء الخير، عايز أستشير حضرتك في أراضي المرحلة 11";
@@ -121,16 +121,30 @@
   labels();
   if (mq.addEventListener) mq.addEventListener("change", labels);
 
-  // floating WhatsApp (skip pages that already have one)
-  if (document.querySelector(".wa-float") || document.body.hasAttribute("data-no-wa")) return;
-  var a = document.createElement("a");
-  a.className = "ag-wa";
-  a.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(MSG);
-  a.target = "_blank";
-  a.rel = "noopener";
-  a.title = "كلّمني واتساب";
-  a.setAttribute("aria-label", "واتساب");
-  a.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.06-1.32A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.24-.45.06-1.02.09-1.65-.1-.38-.12-.87-.28-1.5-.55-2.64-1.14-4.36-3.8-4.5-3.98-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.92-2.2.24-.26.53-.33.7-.33.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.26.7 1.16 1.5 1.88 1.04.93 1.91 1.22 2.17 1.36.26.13.42.11.57-.07.16-.18.66-.77.84-1.04.18-.26.35-.22.6-.13.24.09 1.54.73 1.8.86.27.13.44.2.51.31.07.11.07.62-.15 1.24z"/></svg>';
+  // the site helper instead of a WhatsApp button (2026-12-02): it answers the common
+  // questions itself and sends serious requests to Ahmed; ag-assist.js loads on first tap
+  if (document.body.hasAttribute("data-no-wa")) return;
+  var wf = document.querySelector(".wa-float"); if (wf) wf.style.display = "none";
+  var ac = document.createElement("style");
+  ac.textContent = ".ag-ask{position:fixed;bottom:18px;left:18px;z-index:59;display:flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 16px;border:0;border-radius:999px;" +
+    "background:#0B1F3F;color:#fff;font:800 15px Tajawal,system-ui,sans-serif;box-shadow:0 10px 26px rgba(11,31,63,.35);cursor:pointer;transition:bottom .2s,transform .15s}" +
+    ".ag-ask:hover{transform:translateY(-2px)}.ag-ask b{color:#E8CC85;font-weight:900}.ag-ask .i{font-size:20px;line-height:1}" +
+    "@media (max-width:560px){.ag-ask{height:50px;padding:0 14px}.ag-ask .t{display:none}}@media print{.ag-ask,.aga{display:none!important}}";
+  document.head.appendChild(ac);
+  var a = document.createElement("button");
+  a.type = "button";
+  a.className = "ag-ask";
+  a.setAttribute("aria-label", "اسأل المساعد");
+  a.innerHTML = '<span class="i">💬</span><span><span class="t">عندك سؤال؟ </span><b>اسأل المساعد</b></span>';
+  a.onclick = function () {
+    if (window.AGAssist) return window.AGAssist.toggle();
+    a.disabled = true;
+    var sc = document.createElement("script");
+    sc.src = "/ag-assist.js?v=1";
+    sc.onload = function () { a.disabled = false; window.AGAssist.open(); };
+    sc.onerror = function () { a.disabled = false; location.href = "/faq.html"; };
+    document.head.appendChild(sc);
+  };
   document.body.appendChild(a);
 
   // stay above the maps page's bottom "filters" bar on phones
