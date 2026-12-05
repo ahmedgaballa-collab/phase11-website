@@ -65,6 +65,14 @@
   function get(path) {
     return fetch(API + path, { headers: H, cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
+  // the server hands out at most 1,000 rows per call, so read big lists page by page
+  function getAll(path, off, acc) {
+    off = off || 0; acc = acc || [];
+    return get(path + "&order=id&limit=1000&offset=" + off).then(function (rows) {
+      acc = acc.concat(rows);
+      return rows.length === 1000 && off < 20000 ? getAll(path, off + 1000, acc) : acc;
+    });
+  }
   function rpc(name, body) {
     return fetch(API + "rpc/" + name, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); });
@@ -155,7 +163,7 @@
     if (!silent) me(b[0]);
     S = { max: b[1], label: b[0] };
     var w = wait();
-    get("plots?select=city&status=eq.available&is_active=eq.true" + (b[1] ? "&down_payment=lte." + b[1] : "") + "&limit=6000").then(function (rows) {
+    getAll("plots?select=city&status=eq.available&is_active=eq.true" + (b[1] ? "&down_payment=lte." + b[1] : "")).then(function (rows) {
       w.remove();
       var c = {}; rows.forEach(function (r) { c[r.city] = (c[r.city] || 0) + 1; });
       var list = Object.keys(c).sort(function (a, z) { return c[z] - c[a]; });
