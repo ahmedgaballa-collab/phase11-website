@@ -2,6 +2,15 @@
    1) the page menu fits on a phone (no hidden "الخرائط" / "عنّي")
    2) a floating "ask the helper" button on every page (was WhatsApp until 2026-12-02) */
 (function () {
+  // Cloudflare Web Analytics (2026-12-05): free visitor counts, no cookies — loads once on every page
+  if (!document.querySelector('script[src*="cloudflareinsights.com/beacon"]')) {
+    var cf = document.createElement("script");
+    cf.defer = true;
+    cf.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    cf.setAttribute("data-cf-beacon", '{"token": "cec11dd4b99f46d8af61dc5463029045"}');
+    document.head.appendChild(cf);
+  }
+
   var PHONE = "201009566779";
   var MSG = "مساء الخير، عايز أستشير حضرتك في أراضي المرحلة 11";
 
