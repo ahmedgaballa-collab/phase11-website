@@ -132,6 +132,50 @@
 
   // the site helper instead of a WhatsApp button (2026-12-02): it answers the common
   // questions itself and sends serious requests to Ahmed; ag-assist.js loads on first tap
+  // Telegram channel prompts where people care most (2026-12-06):
+  // 1) a banner on the bookings page  2) a line above the search results  3) a different line when looking at booked plots
+  (function () {
+    var TG = "https://t.me/BEITALWATANAG";
+    var st = document.createElement("style");
+    st.textContent =
+      ".ag-tgb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,#0B1F3F,#16305c);color:#fff;border-radius:16px;padding:14px 16px;margin:14px 0;font-family:Tajawal,system-ui,sans-serif}" +
+      ".ag-tgb .i{font-size:26px;line-height:1}.ag-tgb .tx{flex:1;min-width:200px}.ag-tgb b{font-size:16px;font-weight:800}.ag-tgb small{display:block;color:#C9D3E6;font-size:13.5px}" +
+      ".ag-tgb a,.ag-tgl a{background:#229ED9;color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:9px 18px;white-space:nowrap;font-size:14px}" +
+      ".ag-tgl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#EAF6FC;border:1px solid #BFE3F5;color:#0B1F3F;border-radius:12px;padding:9px 12px;margin:0 0 12px;font:600 14px Tajawal,system-ui,sans-serif}" +
+      ".ag-tgl span{flex:1;min-width:180px}.ag-tgl a{padding:6px 14px;font-size:13px}" +
+      "[data-theme=dark] .ag-tgl{background:#10263a;border-color:#1f4a66;color:#E6EEF8}" +
+      "@media print{.ag-tgb,.ag-tgl{display:none!important}}";
+    document.head.appendChild(st);
+    var go = '<a href="' + TG + '" target="_blank" rel="noopener">';
+    var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+    // 1) bookings page: right under the numbers at the top
+    if (path === "/dashboard") {
+      var k = document.querySelector(".grid-kpi");
+      if (k && !document.querySelector(".ag-tgb")) {
+        var b = document.createElement("div"); b.className = "ag-tgb";
+        b.innerHTML = '<div class="i">📢</div><div class="tx"><b>القطع بتتحجز دلوقتي</b><small>كل قطعة بتتحجز بتنزل على القناة في نفس اللحظة، وملخص كل يوم بالليل.</small></div>' + go + "تابع القناة على التليجرام</a>";
+        k.parentNode.insertBefore(b, k.nextSibling);
+      }
+    }
+    // 2) + 3) search page: one line above the results; it changes when the visitor looks at booked plots
+    var ra = document.getElementById("resultsArea");
+    if (ra && !document.querySelector(".ag-tgl")) {
+      var l = document.createElement("div"); l.className = "ag-tgl";
+      var txt = {
+        open: "⏱ القطع دي ممكن تتحجز في أي لحظة. تابع القناة علشان تعرف أول بأول.",
+        booked: "❌ القطعة اتحجزت؟ تابع القناة علشان تعرف لو قطعة رجعت تتاح."
+      };
+      var set = function (kind) { l.innerHTML = "<span>" + txt[kind] + "</span>" + go + "تابع القناة</a>"; };
+      set("open");
+      ra.parentNode.insertBefore(l, ra);
+      var tog = document.getElementById("statusToggle");
+      if (tog) tog.addEventListener("click", function (e) {
+        var bt = e.target.closest("[data-status]"); if (!bt) return;
+        set(bt.getAttribute("data-status") === "reserved" ? "booked" : "open");
+      });
+    }
+  })();
+
   if (document.body.hasAttribute("data-no-wa")) return;
   var wf = document.querySelector(".wa-float"); if (wf) wf.style.display = "none";
   var ac = document.createElement("style");
