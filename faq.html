@@ -343,6 +343,9 @@ paintThemeBtn();
     var rng=null, fin=null;
     rows.forEach(function(r,i){
       var t=nd([r.title,r.summary,r.body].join(" "));
+      // 2026-12 wording: "تم الانتهاء ... حتى مسلسل A وسيتم استئناف التسجيل يوم ... 2026/12/07 ... حتي مسلسل B"
+      if(!rng){var nw=t.match(/انتهاء[^\d]{0,40}(\d{3,6})[\s\S]{0,220}?استئناف[\s\S]{0,160}?حت[ىي]\s*مسلسل\s*(\d{3,6})/);
+        if(nw&&+nw[2]>+nw[1]){rng={a:+nw[1]+1,b:+nw[2],d:parseDate(t)||(newsDate(r.news_date)?nextAlloc(newsDate(r.news_date)):null),i:i};}}
       if(!rng){var re=/(\d{3,6})\s*(?:حت[ىي]|الى|إلى)\s*(?:مس\S*\s*)?(\d{3,6})/g,m,last=null;while((m=re.exec(t)))last=m;
         if(last&&+last[2]>+last[1]){rng={a:+last[1],b:+last[2],d:parseDate(t)||(newsDate(r.news_date)?nextAlloc(newsDate(r.news_date)):null),i:i};}}
       if(!fin){var f=t.match(/انتهاء[^\d]{0,40}(\d{3,6})/);if(f)fin={n:+f[1],d:newsDate(r.news_date),i:i};}
