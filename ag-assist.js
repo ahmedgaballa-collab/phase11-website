@@ -9,7 +9,7 @@
 
   /* ---------------- the FAQ: [question, answer (html), extra words people use, new?] ---------------- */
   var FAQ = [
-    ["مسلسلي هييجي دوره إمتى؟", "الهيئة بتعلن كل يوم المسلسلات اللي هيتفتح لها التخصيص (حاليًا 1,000 مسلسل في اليوم من الأحد للخميس، والتخصيص بيبدأ الساعة 10 الصبح). اطرح آخر مسلسل خلص من رقم مسلسلك، واقسم على عدد المسلسلات اليومي، وقرّب لفوق، والناتج هو عدد أيام التخصيص لحد دورك.", "مسلسل دوري دور ترتيب امتي امتى ميعاد هيجي يجي رقمي"],
+    ["مسلسلي هييجي دوره إمتى؟", "بعد كل يوم تخصيص الهيئة بتنزل تنويه فيه آخر مسلسل خلص، والمسلسل اللي هيتفتح لحده التخصيص الجاي وميعاده. عدد المسلسلات بيتغير من يوم ليوم، والتخصيص بيبدأ الساعة 10 الصبح. اكتب رقم مسلسلك في <a href=\"/faq.html#calc\">حاسبة المسلسل</a> وهتقولك يومك المتوقع من آخر تنويه.<span class=\"aga-serial\"></span>", "مسلسل دوري دور ترتيب امتي امتى ميعاد هيجي يجي رقمي"],
     ["إزاي أعرف إن الفلوس نزلت في حسابي؟", "ادخل على قائمة الطلبات، وبعدين طلب الحجز اللي فيه الكود اللي حوّلت عليه التنشيطة. هتلاقي خانة المبلغ المدفوع اتغيرت من صفر لمبلغ الحوالة بتاعتك.", "فلوس نزلت وصلت حواله تحويل تنشيطه حساب المبلغ رصيد"],
     ["لو جه دوري ومحجزتش، بيحصل إيه؟", "فلوسك بتفضل في الحساب زي ما هي، وتقدر تحجز بيها قطعة في أي وقت بعد كده.", "محجزتش ملحقتش فاتني فاتتني دوري ضاع"],
     ["لو القطعة اللي عايزها اتحجزت قبلي؟", "لما ييجي ترتيبك، تقدر تختار قطعة تانية بنفس المقدم أو أقل. وعشان كده جهّز أكتر من اختيار قبل يوم دورك.", "اتحجزت قبلي سبقني راحت خدها"],
@@ -138,9 +138,36 @@
     list.forEach(function (x) { var b = document.createElement("button"); b.type = "button"; b.textContent = x[0]; if (x[2]) b.className = "k"; b.onclick = x[1]; o.appendChild(b); });
     d.appendChild(o); ms.scrollTop = ms.scrollHeight;
   }
+  // the latest serial announcement, read live (2026-12-07): "التخصيص الجاي/النهارده من مسلسل X لـ Y" or "التسجيل وصل لحد مسلسل X"
+  var SER = null;
+  function serialLine() {
+    if (SER) return Promise.resolve(SER);
+    return get("nuca_news?select=title,summary,body,news_date&order=nid.desc&limit=6").then(function (rows) {
+      var dg = function (s) { return String(s || "").replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); }); };
+      for (var k = 0; k < rows.length; k++) {
+        var r = rows[k], t = dg([r.body, r.summary, r.title].sort(function (x, y) { return String(y || "").length - String(x || "").length; })[0]);
+        var a = t.match(/انتهاء[^\d]{0,40}(\d{3,6})/), b = t.match(/استئناف[\s\S]{0,120}?حت[يى]\s*مسلسل\s*(\d{3,6})/), d = t.match(/(20\d\d)\/(\d{1,2})\/(\d{1,2})/);
+        if (!a) continue;
+        var n = function (x) { return (+x).toLocaleString("en-US"); };
+        if (b && +b[1] > +a[1]) {
+          var when = "الجاي", now = new Date(Date.now() + 2 * 3600e3);
+          if (d) { var day = Date.UTC(+d[1], +d[2] - 1, +d[3]), td = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+            when = day === td ? "النهارده" : day > td ? "الجاي (" + (+d[3]) + "/" + (+d[2]) + ")" : "الأخير"; }
+          SER = "🎫 التخصيص " + when + ": من مسلسل " + n(+a[1] + 1) + " لـ " + n(b[1]);
+        } else SER = "🎫 التسجيل وصل لحد مسلسل " + n(a[1]);
+        SER += ' <small style="opacity:.7">(تنويه ' + esc(r.news_date || "") + ")</small>";
+        return SER;
+      }
+      return "";
+    }).catch(function () { return ""; });
+  }
+  function fillSerial(d) {
+    var s = d && d.querySelector && d.querySelector(".aga-serial:empty"); if (!s) return;
+    serialLine().then(function (t) { if (t) { s.innerHTML = "<br><b>" + t + "</b>"; ms.scrollTop = ms.scrollHeight; } });
+  }
   function bot(html, list) {
     var t = document.createElement("div"); t.className = "aga-t"; t.innerHTML = "<i></i><i></i><i></i>"; ms.appendChild(t); ms.scrollTop = ms.scrollHeight;
-    return new Promise(function (res) { setTimeout(function () { t.remove(); var d = add("b", html); opts(d, list); res(d); }, 450); });
+    return new Promise(function (res) { setTimeout(function () { t.remove(); var d = add("b", html); opts(d, list); fillSerial(d); res(d); }, 450); });
   }
   function wait() { var t = document.createElement("div"); t.className = "aga-t"; t.innerHTML = "<i></i><i></i><i></i>"; ms.appendChild(t); ms.scrollTop = ms.scrollHeight; return t; }
   var HIST = [];
