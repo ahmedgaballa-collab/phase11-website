@@ -174,6 +174,18 @@
         set(bt.getAttribute("data-status") === "reserved" ? "booked" : "open");
       });
     }
+    // 4) the maps page — the most visited page (2026-12-09): above the city cards, and inside a city under its numbers
+    if (path === "/maps") {
+      var add = function (before, text) {
+        if (!before || !before.parentNode || before.parentNode.querySelector(":scope > .ag-tgl")) return;
+        var l = document.createElement("div"); l.className = "ag-tgl";
+        l.innerHTML = "<span>" + text + "</span>" + go + "تابع القناة</a>";
+        before.parentNode.insertBefore(l, before);
+      };
+      add(document.getElementById("cities"), "📢 كل قطعة بتتحجز بتنزل على القناة في نفس اللحظة، بالمنطقة والمساحة والمقدم.");
+      var lay = document.querySelector("#vCity .layout");
+      add(lay, "📢 اعرف أول ما قطعة في المدينة دي تتحجز، وفاضل كام في كل منطقة.");
+    }
   })();
 
   if (document.body.hasAttribute("data-no-wa")) return;
