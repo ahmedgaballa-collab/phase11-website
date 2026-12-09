@@ -113,13 +113,22 @@ function compareAndComment(rows, prev){
   }
   const rank = list => { const m = new Map(); list.forEach(r => m.set(r.city, (m.get(r.city) || 0) + 1)); return [...m].sort((a, b) => b[1] - a[1]); };
   const t = rank(rows), y = rank(prev.rows);
+  // how many allocation days in a row (today included) the same leader / the same top two
+  const hist = [rows].concat(prev.hist || [prev.rows]).map(rank);
+  let one = 1, two = 1;
+  if (t.length) for (let i = 1; i < hist.length && hist[i].length && hist[i][0][0] === t[0][0]; i++) one++;
+  if (t.length >= 2) for (let i = 1; i < hist.length && hist[i].length >= 2 && new Set([t[0][0], t[1][0], hist[i][0][0], hist[i][1][0]]).size === 2; i++) two++;
+  const ORD = ["", "", "لتاني", "لتالت", "لرابع", "لخامس", "لسادس", "لسابع", "لتامن", "لتاسع", "لعاشر"];
+  const inRow = k => (ORD[k] ? ORD[k] + " يوم" : "لـ " + k + " أيام") + " على التوالي";
   let c = "";
   const q = new URLSearchParams(location.search).get("comment");
   if (q) c = q;
-  else if (t.length >= 2 && y.length >= 2 && new Set([t[0][0], t[1][0], y[0][0], y[1][0]]).size === 2)
-    c = `${t[0][0]} و${t[1][0]} بيتصدروا لتاني يوم على التوالي`;
-  else if (t.length && y.length && t[0][0] === y[0][0])
-    c = `${t[0][0]} في الصدارة لتاني يوم على التوالي بـ ${fmt(t[0][1])} قطعة`;
+  else if (one >= 3)
+    c = `${t[0][0]} في الصدارة ${inRow(one)} بـ ${fmt(t[0][1])} قطعة`;
+  else if (two >= 2)
+    c = `${t[0][0]} و${t[1][0]} بيتصدروا ${inRow(two)}`;
+  else if (one === 2)
+    c = `${t[0][0]} في الصدارة ${inRow(2)} بـ ${fmt(t[0][1])} قطعة`;
   else if (t.length && y.length)
     c = `${t[0][0]} خطفت الصدارة النهارده بـ ${fmt(t[0][1])} قطعة، بعد ما ${y[0][0]} كانت الأولى ${prev.label}`;
   else if (t.length)
@@ -141,9 +150,26 @@ async function previousDay(day){
     if (wd !== 5 && wd !== 6 && !hol.has(s)) break;
   }
   const prev = d.toISOString().slice(0, 10);
-  const ch = await get(`plot_changes?select=plot_id&from_value=eq.available&to_value=eq.unavailable&created_at=gte.${encodeURIComponent(cairoISO(prev, "10:00"))}&created_at=lt.${encodeURIComponent(cairoISO(day, "10:00"))}&limit=3000`);
+  // the allocation days before `day`, newest first (for the "Nth day in a row" comment)
+  const days = [prev];
+  while (days.length < 10){
+    for (let i = 0; i < 10; i++){
+      d.setUTCDate(d.getUTCDate() - 1);
+      const s = d.toISOString().slice(0, 10), wd = d.getUTCDay();
+      if (wd !== 5 && wd !== 6 && !hol.has(s)) break;
+    }
+    days.push(d.toISOString().slice(0, 10));
+  }
+  const starts = [day].concat(days).map(x => cairoISO(x, "10:00"));
+  let ch = [];
+  for (let off = 0; off < 20000; off += 1000){
+    const pg = await get(`plot_changes?select=plot_id,created_at&from_value=eq.available&to_value=eq.unavailable&created_at=gte.${encodeURIComponent(starts[starts.length - 1])}&created_at=lt.${encodeURIComponent(starts[0])}&order=created_at.desc&limit=1000&offset=${off}`);
+    ch = ch.concat(pg); if (pg.length < 1000) break;
+  }
+  const hist = days.map(() => []);
+  ch.forEach(c => { const t = new Date(c.created_at).toISOString(); for (let i = 1; i < starts.length; i++) if (t >= starts[i]) { hist[i - 1].push({city: String(c.plot_id).split("|")[0]}); break; } });
   const ago = Math.round((new Date(day) - new Date(prev)) / 864e5);
-  return {rows: ch.map(c => ({city: String(c.plot_id).split("|")[0]})), label: ago === 1 ? "امبارح" : "آخر تخصيص (" + DAYS[new Date(prev + "T12:00:00Z").getUTCDay()] + ")"};
+  return {rows: hist[0], hist, label: ago === 1 ? "امبارح" : "آخر تخصيص (" + DAYS[new Date(prev + "T12:00:00Z").getUTCDay()] + ")"};
 }
 // 🎫 serial ranges from NUCA's announcements: today's (resume date = the card's day) and the next one
 function serials(news, day){
@@ -200,10 +226,12 @@ function render(o, rows, prev, extra){
   if (new URLSearchParams(location.search).has("demo")){
     const cities = [["الشيخ زايد",38],["العبور الجديدة",34],["السادات",32],["برج العرب الجديدة",24],["المنصورة الجديدة",9],["بدر",8]];
     const rows = []; cities.forEach(([c, n]) => { for (let i = 0; i < n; i++) rows.push({city:c, down_payment_type: i % 4 ? "low" : "big", is_late:false, alloc_day:"2026-10-11"}); });
-    const prows = []; [["العبور الجديدة",44],["الشيخ زايد",30],["بدر",20],["السادات",25]].forEach(([c, n]) => { for (let i = 0; i < n; i++) prows.push({city:c}); });
+    const mk = list => { const r = []; list.forEach(([c, n]) => { for (let i = 0; i < n; i++) r.push({city:c}); }); return r; };
+    const prows = mk([["الشيخ زايد",44],["العبور الجديدة",30],["بدر",20]]);
+    prows.hist = [prows, mk([["الشيخ زايد",40],["السادات",30]]), mk([["الشيخ زايد",35],["بدر",30]]), mk([["بدر",50],["الشيخ زايد",20]])];
     const news = [{title:"x", body:"تم الانتهاء التسجيل حتى مسلسل 32800 وسيتم استئناف التسجيل يوم الخميس الموافق 2026/10/12 الساعه 10صباحا حتي مسلسل 34800"},
                   {title:"x", body:"تم الانتهاء التسجيل حتى مسلسل 30800 وسيتم استئناف التسجيل يوم الاربعاء الموافق 2026/10/11 الساعه 10صباحا حتي مسلسل 32800"}];
-    return render({booked:2315, available:13230, total_plots:15545}, rows, {rows: prows, label: "امبارح"},
+    return render({booked:2315, available:13230, total_plots:15545}, rows, {rows: prows, hist: prows.hist, label: "امبارح"},
                   {news, cities:[{city:"العبور الجديدة", total_plots:900, booked:871, available:29},{city:"بدر", total_plots:500, booked:300, available:200}]});
   }
   try {
