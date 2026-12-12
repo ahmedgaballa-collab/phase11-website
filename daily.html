@@ -145,13 +145,16 @@ function cairoISO(day, hhmm){            // "2026-10-22","10:00" -> ISO with Cai
   return new Date(day + "T" + hhmm + ":00" + off).toISOString();
 }
 async function previousDay(day){
-  let hol = new Set();
+  let hol = new Set(), xtra = new Map();
   try { (await get("no_allocation_days?select=day")).forEach(h => hol.add(h.day)); } catch (e) {}
+  try { (await get("v_extra_alloc_days?select=day,start_hour")).forEach(x => xtra.set(x.day, x.start_hour)); } catch (e) {}
+  const isAlloc = (s, wd) => xtra.has(s) || (wd !== 5 && wd !== 6 && !hol.has(s));
+  const hh = s => String(xtra.get(s) || 10).padStart(2, "0") + ":00";
   const d = new Date(day + "T12:00:00Z");
   for (let i = 0; i < 10; i++){
     d.setUTCDate(d.getUTCDate() - 1);
     const s = d.toISOString().slice(0, 10), wd = d.getUTCDay();
-    if (wd !== 5 && wd !== 6 && !hol.has(s)) break;
+    if (isAlloc(s, wd)) break;
   }
   const prev = d.toISOString().slice(0, 10);
   // the allocation days before `day`, newest first (for the "Nth day in a row" comment)
@@ -160,11 +163,11 @@ async function previousDay(day){
     for (let i = 0; i < 10; i++){
       d.setUTCDate(d.getUTCDate() - 1);
       const s = d.toISOString().slice(0, 10), wd = d.getUTCDay();
-      if (wd !== 5 && wd !== 6 && !hol.has(s)) break;
+      if (isAlloc(s, wd)) break;
     }
     days.push(d.toISOString().slice(0, 10));
   }
-  const starts = [day].concat(days).map(x => cairoISO(x, "10:00"));
+  const starts = [day].concat(days).map(x => cairoISO(x, hh(x)));
   let ch = [];
   for (let off = 0; off < 20000; off += 1000){
     const pg = await get(`plot_changes?select=plot_id,created_at&from_value=eq.available&to_value=eq.unavailable&created_at=gte.${encodeURIComponent(starts[starts.length - 1])}&created_at=lt.${encodeURIComponent(starts[0])}&order=created_at.desc&limit=1000&offset=${off}`);
@@ -173,7 +176,7 @@ async function previousDay(day){
   const hist = days.map(() => []);
   ch.forEach(c => { const t = new Date(c.created_at).toISOString(); for (let i = 1; i < starts.length; i++) if (t >= starts[i]) { hist[i - 1].push({city: String(c.plot_id).split("|")[0]}); break; } });
   const ago = Math.round((new Date(day) - new Date(prev)) / 864e5);
-  return {rows: hist[0], hist, label: ago === 1 ? "امبارح" : "آخر تخصيص (" + DAYS[new Date(prev + "T12:00:00Z").getUTCDay()] + ")"};
+  return {rows: hist[0], hist, startHour: xtra.get(day) || 10, label: ago === 1 ? "امبارح" : "آخر تخصيص (" + DAYS[new Date(prev + "T12:00:00Z").getUTCDay()] + ")"};
 }
 // 🎫 serial ranges from NUCA's announcements: today's (resume date = the card's day) and the next one
 function serials(news, day){
@@ -198,7 +201,8 @@ function render(o, rows, prev, extra){
   $("day").textContent = DAYS[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()];
   const tp = new Intl.DateTimeFormat("en-US", {timeZone:"Africa/Cairo", hour:"numeric", minute:"2-digit", hour12:true}).formatToParts(new Date());
   const hh = tp.find(x => x.type === "hour").value, mm = tp.find(x => x.type === "minute").value, pm = tp.find(x => x.type === "dayPeriod").value === "PM";
-  $("note").textContent = "من 10 الصبح لحد " + hh + ":" + mm + (pm ? " م" : " ص");
+  const sh = (prev && prev.startHour) || 10;
+  $("note").textContent = "من " + (sh > 12 ? (sh - 12) + " العصر" : sh === 12 ? "12 الضهر" : sh + " الصبح") + " لحد " + hh + ":" + mm + (pm ? " م" : " ص");
   $("today").textContent = fmt(rows.length);
   const late = rows.filter(r => r.is_late).length;
   $("todayNote").textContent = late ? `منهم ${fmt(late)} حجز متأخر` : "في كل المدن";
