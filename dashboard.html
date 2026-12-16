@@ -1,670 +1,115 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>متابعة الحجوزات | أحمد جاب الله — المرحلة 11</title>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="أحمد جاب الله — مستشار عقاري">
-<meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="متابعة الحجوزات | أحمد جاب الله — المرحلة 11">
-<meta property="og:description" content="متابعة لحظية لحجوزات أراضي المرحلة 11 — بيت الوطن، في كل المدن">
-<meta property="og:url" content="https://www.ahmedgaballah.net/dashboard">
-<meta property="og:image" content="https://www.ahmedgaballah.net/logo.png">
-<meta name="twitter:card" content="summary">
-<meta name="description" content="متابعة لحظية لحجوزات أراضي المرحلة 11 — بيت الوطن، في كل المدن">
-<link rel="icon" href="logo.png">
-<script>
-// Theme: light by default; shared with the main page (key "ag-theme").
-(function(){var t="light";try{t=localStorage.getItem("ag-theme")==="dark"?"dark":"light";}catch(e){}
-document.documentElement.setAttribute("data-theme",t);})();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root, :root[data-theme="light"]{
-  --bg:#F4F6F9; --surface:#FFFFFF; --surface-2:#F8FAFC; --ink:#0B1F3F; --ink-2:#4A5873; --ink-3:#7D889C;
-  --line:#E3E8EF; --track:#EDF1F6; --gold:#B8912F; --gold-ink:#8F6E1F; --gold-soft:#F7F0DE;
-  --booked:#0B1F3F; --good:#1F8A4C; --good-soft:#E6F4EC; --bad:#A23B3B; --bad-soft:#F8E9E9;
-  --shadow:0 1px 2px rgba(11,31,63,.04), 0 8px 24px -12px rgba(11,31,63,.12);
-  --radius:16px;
-}
-:root[data-theme="dark"]{
-  --bg:#0A1120; --surface:#111B30; --surface-2:#0E172A; --ink:#F5F1E7; --ink-2:#B7C2D9; --ink-3:#7E8CA8;
-  --line:#243452; --track:#1B2740; --gold:#C9A44C; --gold-ink:#E8CC85; --gold-soft:#2A2616;
-  --booked:#C9A44C; --good:#7FAE83; --good-soft:#1B2A22; --bad:#E08A8A; --bad-soft:#2E1B1F;
-  --shadow:0 1px 2px rgba(0,0,0,.2), 0 10px 30px -14px rgba(0,0,0,.5);
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;font-size:15px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-
-/* header */
-.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 88%,transparent);
-  backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-.topbar .wrap{display:flex;align-items:center;gap:16px;height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
-.brand img{height:42px;width:42px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:3px}
-.brand b{display:block;font-size:16px;font-weight:800;line-height:1.2;white-space:nowrap}
-.brand small{display:block;color:var(--ink-3);font-size:12px;white-space:nowrap}
-.nav{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px;margin-inline-start:12px}
-.nav a{font-size:13.5px;text-decoration:none;color:var(--ink-2);padding:6px 14px;border-radius:999px;white-space:nowrap;font-weight:500}
-.nav a.on{background:var(--ink);color:var(--surface);font-weight:700}
-.top-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
-.live{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ink-3);flex:none}
-.dot.on{background:#22A45D;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,164,93,.45)}70%{box-shadow:0 0 0 7px rgba(34,164,93,0)}100%{box-shadow:0 0 0 0 rgba(34,164,93,0)}}
-.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);
-  cursor:pointer;display:grid;place-items:center;font-size:16px;flex:none}
-.icon-btn:hover{border-color:var(--gold)}
-.tg-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;background:#229ED9;color:#fff;
-  text-decoration:none;font-weight:700;font-size:13.5px;white-space:nowrap}
-.tg-btn svg{width:17px;height:17px}
-.tg-btn:hover{filter:brightness(1.08)}
-.daynav{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
-.daynav button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;font-size:15px}
-.daynav button:disabled{opacity:.35;cursor:default}
-.daynav input{font:inherit;font-size:13px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 8px;height:32px}
-
-/* hero */
-.hero{padding:28px 0 8px}
-.hero h1{margin:0;font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.3px}
-.hero p{margin:4px 0 0;color:var(--ink-2)}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--gold-ink);
-  background:var(--gold-soft);border-radius:999px;padding:3px 10px;margin-bottom:10px}
-
-/* cards */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.card-h{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
-.card-h h2{margin:0;font-size:16px;font-weight:800}
-.card-h small{color:var(--ink-3);font-size:12.5px}
-.card-h .spacer{margin-inline-start:auto}
-.card-b{padding:16px 18px}
-main{padding-bottom:40px}
-.grid-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
-.kpi{padding:18px;position:relative;overflow:hidden}
-.kpi .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.kpi .lbl{color:var(--ink-2);font-size:13.5px;font-weight:700}
-.kpi .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
-.kpi .ic svg{width:18px;height:18px}
-.kpi .num{font-size:32px;font-weight:900;letter-spacing:-.5px;margin-top:10px;line-height:1.1}
-.kpi .foot{color:var(--ink-3);font-size:12.5px;margin-top:6px}
-.kpi.gold{background:linear-gradient(160deg,var(--gold-soft),var(--surface) 70%);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
-.kpi.gold .num,.kpi.gold .lbl{color:var(--gold-ink)}
-.kpi.gold .ic{background:var(--surface);color:var(--gold-ink);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
-.kpi .num.good{color:var(--good)}
-.mini{height:6px;border-radius:999px;background:var(--track);margin-top:12px;overflow:hidden}
-.mini i{display:block;height:100%;background:var(--booked);border-radius:999px}
-
-.grid-2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.split > div{padding:16px 18px}
-.split > div + div{border-inline-start:1px solid var(--line)}
-.split .t{font-weight:800;font-size:14.5px}
-.split .t small{color:var(--ink-3);font-weight:500;font-size:12px}
-.split .big{font-size:24px;font-weight:900;margin-top:6px}
-.split .big span{font-size:13px;color:var(--ink-3);font-weight:500}
-.bar{height:10px;border-radius:999px;background:var(--track);overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;background:var(--booked);border-radius:999px}
-.split .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-2);margin-top:8px}
-
-/* top cities chart */
-.hbars{display:flex;flex-direction:column;gap:10px}
-.top-h{flex-wrap:wrap;row-gap:8px}
-.segs{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
-.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px}
-.seg button{border:0;background:none;color:var(--ink-2);font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.seg button.on{background:var(--ink);color:var(--surface);font-weight:700}
-.news-card{margin-top:14px;border-color:var(--gold)}
-.news-latest{padding:14px 18px}
-.news-latest b{display:block;font-size:15.5px;font-weight:800;line-height:1.5}
-.news-latest p{margin:6px 0 0;color:var(--ink-2);line-height:1.7}
-.news-meta{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--ink-3)}
-.news-meta .new{background:var(--gold-soft);color:var(--gold-ink);font-weight:800;border-radius:999px;padding:1px 9px}
-.news-meta a{color:var(--gold-ink);font-weight:700;text-decoration:none}
-.news-more{border-top:1px solid var(--line);padding:10px 18px}
-.news-more summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--ink-2)}
-.news-more ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
-.news-more li{font-size:13.5px;line-height:1.6}
-.news-more li small{color:var(--ink-3);margin-inline-start:8px}
-.topnote{padding:10px 18px 0;font-size:12.5px;color:var(--ink-3)}
-.hb .n small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
-.hb{display:grid;grid-template-columns:130px 1fr 54px;align-items:center;gap:10px;font-size:13.5px}
-.hb .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
-.hb .track{height:14px;border-radius:6px;background:var(--track);overflow:hidden}
-.hb .track i{display:block;height:100%;background:var(--booked);border-radius:6px;min-width:3px}
-.hb .v{text-align:left;color:var(--ink-2);font-weight:700}
-
-/* today feed */
-.feed{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
-.feed li{display:flex;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
-.feed li:last-child{border-bottom:0}
-.feed .when{flex:none;width:56px;color:var(--ink-3);font-size:12.5px;padding-top:2px}
-.feed .what b{font-weight:800}
-.feed .what .sub{color:var(--ink-2);font-size:12.5px}
-.tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:1px}
-.tag.big{background:var(--gold-soft);color:var(--gold-ink)}
-.tag.low{background:var(--good-soft);color:var(--good)}
-.tag.late{background:rgba(234,88,12,.13);color:#c2410c}
-[data-theme="dark"] .tag.late{color:#fb923c}
-.feed .when small{display:block;font-size:11px;opacity:.8}
-.daynote{padding:8px 18px 0;font-size:12px;color:var(--ink-3)}
-.empty{color:var(--ink-3);padding:26px 18px;text-align:center}
-
-/* table */
-.tools{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);align-items:center}
-.tools input[type=search],.tools select,.multi-btn{font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);
-  border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0}
-.tools input[type=search]{flex:1 1 220px}
-.multi{position:relative}
-.multi-btn{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:170px;justify-content:space-between}
-.multi-btn.has-value{border-color:var(--gold);color:var(--gold-ink);font-weight:700}
-.multi-pop{position:absolute;z-index:15;top:calc(100% + 6px);inset-inline-start:0;width:240px;background:var(--surface);border:1px solid var(--line);
-  border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
-.multi-list{max-height:300px;overflow:auto;padding:6px}
-.multi-opt{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:14px}
-.multi-opt:hover{background:var(--surface-2)}
-.multi-opt input{accent-color:var(--gold);width:16px;height:16px;margin:0}
-.multi-foot{display:flex;justify-content:space-between;gap:8px;padding:8px;border-top:1px solid var(--line)}
-.multi-foot button{font:inherit;font-size:13px;border-radius:999px;padding:5px 14px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink-2)}
-.multi-foot .ok{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:700}
-.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 12px}
-.chips:empty{display:none}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;background:var(--gold-soft);color:var(--gold-ink);border-radius:999px;padding:3px 6px 3px 10px;font-weight:700}
-.chip button{border:0;background:none;color:inherit;cursor:pointer;font-size:14px;line-height:1;padding:0 2px}
-.tbl-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:620px}
-th,td{padding:12px 16px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font-size:12.5px;color:var(--ink-3);font-weight:700;background:var(--surface-2);cursor:pointer;user-select:none;white-space:nowrap;position:sticky;top:0}
-th[aria-sort="descending"]::after{content:" ↓"} th[aria-sort="ascending"]::after{content:" ↑"}
-td.n{white-space:nowrap;font-weight:700}
-td.n.muted{color:var(--ink-2);font-weight:500}
-tr.city{cursor:pointer} tr.city:hover td{background:var(--surface-2)}
-tr.city td:first-child{font-weight:800}
-.caret{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;border:1px solid var(--line);color:var(--ink-3);
-  font-size:10px;margin-inline-end:10px;transition:transform .15s;vertical-align:1px}
-tr.city.open .caret{transform:rotate(-90deg);border-color:var(--gold);color:var(--gold-ink)}
-tr.proj td{background:var(--surface-2);font-size:14px}
-tr.proj td:first-child{padding-inline-start:46px;font-weight:700}
-tr.zone td{background:var(--surface-2);font-size:13px;color:var(--ink-2)}
-tr.zone td:first-child{padding-inline-start:66px;position:relative}
-tr.zone td:first-child::before{content:"";position:absolute;inset-inline-start:52px;top:50%;width:6px;height:6px;border-radius:50%;background:var(--line);transform:translateY(-50%)}
-.pct{display:flex;align-items:center;gap:10px;min-width:150px}
-.pct .bar{flex:1;height:8px;margin:0}
-.pct span{font-size:12.5px;color:var(--ink-2);min-width:44px;text-align:left;font-weight:700}
-.badge{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
-.badge.full{background:var(--bad-soft);color:var(--bad)}
-.badge.hot{background:var(--gold-soft);color:var(--gold-ink)}
-.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12.5px;padding:6px 10px;border-radius:8px;opacity:0;
-  transition:opacity .1s;z-index:40;white-space:nowrap}
-.err{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:10px 14px;margin-top:14px;display:none;font-weight:700}
-footer{border-top:1px solid var(--line);background:var(--surface);margin-top:28px}
-footer .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 16px;color:var(--ink-2);font-size:13.5px}
-footer img{height:34px}
-footer .cta{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
-footer .cta a{text-decoration:none;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px}
-.btn-wa{background:#25A05B;color:#fff}
-.btn-call{border:1px solid var(--line);color:var(--ink)}
-.hide-sm{}
-@media (max-width:900px){
-  .grid-kpi{grid-template-columns:1fr 1fr} .grid-2{grid-template-columns:1fr}
-  .topbar .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:10px}
-  .nav{order:3;width:100%;margin:0;display:flex}
-  .nav a{flex:1;text-align:center;padding:8px 6px}
-  .live span:last-child{display:none} .tg-btn span{display:none} .tg-btn{padding:0 11px}
-}
-@media (max-width:560px){
-  .split{grid-template-columns:1fr} .split > div + div{border-inline-start:0;border-top:1px solid var(--line)}
-  .kpi .num{font-size:26px} .hide-sm{display:none} .hb{grid-template-columns:96px 1fr 44px}
-  .brand small{display:none} th,td{padding:10px 6px} th:first-child,td:first-child{padding-inline-start:12px} table{min-width:0}
-  td.n{font-size:13.5px} th{font-size:11.5px;white-space:normal}
-  tr.proj td:first-child{padding-inline-start:26px} tr.zone td:first-child{padding-inline-start:40px}
-  tr.zone td:first-child::before{inset-inline-start:28px} .pct{min-width:0} .pct .bar{display:none} .pct span{min-width:0}
-  .multi,.multi-btn,.tools select{width:100%} .caret{margin-inline-end:6px}
-  footer .cta{margin-inline-start:0}
-}
-.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
-@media (max-width:900px){.nav a{flex:1 0 auto;padding:8px 12px}}
-</style>
+<title>حجوزات المرحلة 11 بيت الوطن – متابعة لحظية | أحمد جاب الله</title>
+<meta name="title-en" content="Beit Al Watan Phase 11 bookings – live | Ahmed Gaballah">
+<meta name="description" content="حجوزات المرحلة 11 بيت الوطن لحظة بلحظة: المتاح والمحجوز في كل مدينة ومنطقة، حجوزات كل يوم تخصيص، والمقدم الصغير والكبير.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.ahmedgaballah.net/dashboard">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website"><meta property="og:site_name" content="أحمد جاب الله"><meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://www.ahmedgaballah.net/dashboard"><meta property="og:title" content="حجوزات المرحلة 11 بيت الوطن – متابعة لحظية | أحمد جاب الله"><meta property="og:description" content="حجوزات المرحلة 11 بيت الوطن لحظة بلحظة: المتاح والمحجوز في كل مدينة ومنطقة، حجوزات كل يوم تخصيص، والمقدم الصغير والكبير.">
+<meta property="og:image" content="https://www.ahmedgaballah.net/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo-ag.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('ag-theme');if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('ag-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}if(localStorage.getItem('ag-seen'))document.documentElement.classList.add('seen');}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/site.css?v=1797426280">
 </head>
-<body>
-<header class="topbar"><div class="wrap">
-  <a class="brand" href="/"><img src="logo.png" alt="AG"><span><b>أحمد جاب الله</b><small>مستشارك العقاري — المرحلة 11</small></span></a>
-  <nav class="nav"><a href="/">الرئيسية</a><a href="/search">ابحث عن قطعتك</a><a class="on" href="/dashboard">الحجوزات</a><a href="/maps">الخرائط</a><a href="/about">عنّي</a></nav>
-  <div class="top-actions">
-    <div class="live" title="البيانات بتتحدث تلقائيًا"><span class="dot" id="dot"></span><span id="updated">جاري التحميل…</span></div>
-    <a class="tg-btn" href="https://t.me/BEITALWATANAG" target="_blank" rel="noopener" title="قناة التليجرام"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.8 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.9 13 2.4 11.6c-1-.3-1-1 .2-1.4L20.6 3.2c.8-.3 1.6.2 1.3 1.1z"/></svg><span>قناة التليجرام</span></a>
-    <button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الفاتح / الغامق"></button>
-  </div>
-</div></header>
-
-<main class="wrap">
-  <section class="hero">
-    <span class="eyebrow">● متابعة لحظية</span>
-    <h1>حجوزات أراضي المرحلة 11 — بيت الوطن</h1>
-    <p>كل القطع في 25 مدينة، محدّثة تلقائيًا على مدار اليوم.</p>
-  </section>
-  <div class="err" id="err"></div>
-
-  <section class="grid-kpi">
-    <div class="card kpi"><div class="top"><span class="lbl">إجمالي القطع</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span></div>
-      <div class="num" id="k-total">—</div><div class="foot" id="k-cities">&nbsp;</div></div>
-    <div class="card kpi"><div class="top"><span class="lbl">المتاح</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span></div>
-      <div class="num good" id="k-avail">—</div><div class="foot">قطعة لسه متاحة للحجز</div></div>
-    <div class="card kpi"><div class="top"><span class="lbl">المحجوز</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
-      <div class="num" id="k-booked">—</div><div class="mini"><i id="k-booked-bar" style="width:0"></i></div><div class="foot" id="k-booked-pct">&nbsp;</div></div>
-    <div class="card kpi gold"><div class="top"><span class="lbl">اتحجز النهارده</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span></div>
-      <div class="num" id="k-today">—</div><div class="foot">من 10 الصبح (بداية التخصيص)</div></div>
-  </section>
-
-  <section class="card" style="margin-top:14px">
-    <div class="split">
-      <div><div class="t">مقدم صغير <small>(لحد 40 ألف دولار)</small></div>
-        <div class="big" id="m-low-n">—</div><div class="bar"><i id="m-low" style="width:0"></i></div>
-        <div class="row"><span id="m-low-b">—</span><span id="m-low-a">—</span></div></div>
-      <div><div class="t">مقدم كبير <small>(أكتر من 40 ألف دولار)</small></div>
-        <div class="big" id="m-big-n">—</div><div class="bar"><i id="m-big" style="width:0"></i></div>
-        <div class="row"><span id="m-big-b">—</span><span id="m-big-a">—</span></div></div>
-    </div>
-  </section>
-
-  <section class="card news-card" id="newsCard" hidden>
-    <div class="card-h"><h2>📢 تنويهات الهيئة</h2><small>آخر التنويهات الرسمية</small></div>
-    <div class="news-latest" id="newsLatest"></div>
-    <details class="news-more" id="newsMoreWrap"><summary>تنويهات أقدم</summary><ul id="newsMore"></ul></details>
-  </section>
-
-  <section class="grid-2">
-    <div class="card">
-      <div class="card-h top-h"><h2>الأعلى حجزًا</h2>
-        <div class="segs">
-          <div class="seg" id="segPeriod" role="tablist"><button type="button" data-v="day" class="on">اليوم</button><button type="button" data-v="all">الطرح كله</button></div>
-          <div class="seg" id="segLevel" role="tablist"><button type="button" data-v="city" class="on">المدن</button><button type="button" data-v="zone">المناطق</button></div>
-        </div></div>
-      <div class="topnote" id="topNote"></div>
-      <div class="card-b"><div class="hbars" id="topCities"><div class="empty">جاري التحميل…</div></div></div>
-    </div>
-    <div class="card">
-      <div class="card-h"><h2 id="dayTitle">حجوزات النهارده</h2><small id="today-count"></small>
-        <div class="daynav"><button type="button" id="dPrev" aria-label="اليوم اللي قبله">›</button>
-          <input type="date" id="dPick" min="2026-09-28" aria-label="اختار يوم">
-          <button type="button" id="dNext" aria-label="اليوم اللي بعده">‹</button></div></div>
-      <div class="daynote" id="dayNote"></div>
-      <ul class="feed" id="today"><li class="empty">جاري التحميل…</li></ul>
-    </div>
-  </section>
-
-  <section class="card" style="margin-top:14px">
-    <div class="card-h"><h2>تفاصيل المدن والمشاريع</h2><small>دوس على أي مدينة عشان تشوف مشاريعها ومناطقها</small></div>
+<body class="sub" data-section="beit-al-watan">
+<div id="prog"></div><div id="glow"></div>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="./" class="brand top"><span class="logo" role="img" aria-label="AG"></span><i class="bdiv"></i><span class="btxt"><b data-i18n="name">أحمد جاب الله</b><small><i class="bdot"></i><span data-i18n="role">مستشار عقاري · القاهرة الجديدة</span></small></span></a>
+    <nav class="links"><a href="plots.html" data-i18n="nav1">قطع للبيع</a><a href="offer.html" data-i18n="sellp">اعرض قطعتك</a><a href="news.html" data-i18n="nav2">الأخبار</a><div class="dd"><button type="button" aria-expanded="false"><span data-i18n="p11">المرحلة 11</span> <span class="car">▾</span></button><div class="ddm"><a href="/maps" data-en="Maps">الخرايط</a><a href="/dashboard" data-en="Bookings">الحجوزات</a><a href="/search" data-en="Find your plot">ابحث عن قطعتك</a><a href="/sat" data-en="Satellite">القمر الصناعي</a><a href="/faq" data-en="FAQ">الأسئلة الشائعة</a><a href="docs.html" data-en="Booklets and documents">كراسات الشروط والمستندات</a><a href="beit-al-watan.html" data-en="Archive and balance options">الأرشيف وبدائل الرصيد</a></div></div><a href="tools.html" data-i18n="nav4">الأدوات</a><a href="about.html" data-i18n="nav5">عنّي</a></nav>
     <div class="tools">
-      <div class="multi" id="cityMulti">
-        <button type="button" class="multi-btn" id="cityBtn" aria-haspopup="listbox" aria-expanded="false"><span id="cityBtnText">كل المدن</span><span>▾</span></button>
-        <div class="multi-pop" id="cityPop" hidden>
-          <div class="multi-list" id="cityList" role="listbox" aria-multiselectable="true"></div>
-          <div class="multi-foot"><button type="button" id="cityClear">مسح الاختيار</button><button type="button" class="ok" id="cityDone">تم</button></div>
-        </div>
-      </div>
-      <input id="q" type="search" placeholder="ابحث باسم مشروع أو منطقة…" aria-label="بحث">
-      <select id="sortSel" aria-label="ترتيب">
-        <option value="total_plots">الأكثر قطعًا</option>
-        <option value="available">الأكثر متاحًا</option>
-        <option value="booked">الأكثر حجزًا</option>
-        <option value="pct">أعلى نسبة حجز</option>
-        <option value="city">أبجدي</option>
-      </select>
+      <button class="ibtn" id="langBtn" aria-label="Language">EN</button>
+      <button class="ibtn" id="themeBtn" aria-label="Theme"><svg id="icSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg id="icMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a href="about.html#contact" class="btn btn-gold hide-sm mag" style="height:40px;font-size:14px;padding:0 18px" data-i18n="cta">تواصل معايا</a>
+      <button class="ibtn menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="drawer"><a href="plots.html" data-i18n="nav1">قطع للبيع</a><a href="offer.html" data-i18n="sellp">اعرض قطعتك</a><a href="news.html" data-i18n="nav2">الأخبار</a><a href="tools.html" data-i18n="nav4">الأدوات</a><a href="about.html" data-i18n="nav5">عنّي</a><span class="dh" data-i18n="p11">المرحلة 11</span><a href="/maps" data-en="Maps">الخرايط</a><a href="/dashboard" data-en="Bookings">الحجوزات</a><a href="/search" data-en="Find your plot">ابحث عن قطعتك</a><a href="/sat" data-en="Satellite">القمر الصناعي</a><a href="/faq" data-en="FAQ">الأسئلة الشائعة</a><a href="docs.html" data-en="Booklets and documents">كراسات الشروط والمستندات</a><a href="beit-al-watan.html" data-en="Archive and balance options">الأرشيف وبدائل الرصيد</a></nav>
+  <div class="newbar" id="newbar" hidden><span data-i18n="nb">الموقع اتجدد ✦ صفحات المرحلة 11 لسه هنا زي ما هي</span><a href="beit-al-watan.html#p11" data-i18n="nbl">افتحها</a><button type="button" id="nbX" aria-label="close">×</button></div>
+</header><section class="page-hero p11-hero"><div class="aurora"><i></i><i></i></div><div class="wrap">
+  <div class="crumbs fade"><a href="./" data-en="Home">الرئيسية</a><span>/</span><a href="beit-al-watan.html" data-en="Phase 11">المرحلة 11</a><span>/</span><span data-en="Bookings">الحجوزات</span></div>
+  <div class="p11-top fade"><span class="live"><i id="dot"></i><span id="updated" data-en="Live">متابعة لحظية</span></span></div>
+  <h1 class="d fade" style="transition-delay:.1s" data-en="Phase 11 bookings">حجوزات المرحلة 11</h1>
+  <p class="lead fade" style="transition-delay:.2s" data-en="Every plot in 25 cities: available and booked by city and zone, updated automatically through the day.">كل القطع في 25 مدينة، المتاح والمحجوز لكل مدينة ومنطقة، ومحدّثة تلقائياً على مدار اليوم.</p>
+  <nav class="p11nav fade" aria-label="المرحلة 11"><a href="maps.html" data-en="Maps">الخرايط</a><a href="dashboard.html" class=on aria-current=page data-en="Bookings">الحجوزات</a><a href="search.html" data-en="Find your plot">ابحث عن قطعتك</a><a href="sat.html" data-en="Satellite">القمر الصناعي</a><a href="faq.html" data-en="FAQ">الأسئلة الشائعة</a></nav>
+</div></section>
+<section class="s db" style="padding-top:40px"><div class="wrap">
+  <p class="callout db-err" id="err" hidden></p>
+  <div class="db-kpi">
+    <div class="dk rv"><div class="dk-h"><span data-en="Total plots">إجمالي القطع</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></i></div><b id="k-total">—</b><small id="k-cities">&nbsp;</small></div>
+    <div class="dk ok rv" style="--dl:.06s"><div class="dk-h"><span data-en="Available">المتاح</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></i></div><b id="k-avail">—</b><small data-en="plots still open to book">قطعة لسه متاحة للحجز</small></div>
+    <div class="dk rv" style="--dl:.12s"><div class="dk-h"><span data-en="Booked">المحجوز</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></div><b id="k-booked">—</b><div class="dk-bar"><i id="k-booked-bar"></i></div><small id="k-booked-pct">&nbsp;</small></div>
+    <div class="dk hot rv" style="--dl:.18s"><div class="dk-h"><span data-en="Booked today">اتحجز النهارده</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i></div><b id="k-today">—</b><small data-en="since 10 am (allocation start)">من 10 الصبح (بداية التخصيص)</small></div>
+  </div>
+
+  <div class="db-dp rv">
+    <div><div class="dp-h"><b data-en="Small down payment">مقدم صغير</b><span data-en="up to $40k">لحد 40 ألف دولار</span></div><div class="dp-n" id="m-low-n">—</div><div class="dk-bar"><i id="m-low"></i></div><div class="dp-f"><span id="m-low-b">—</span><span id="m-low-a">—</span></div></div>
+    <div><div class="dp-h"><b data-en="Large down payment">مقدم كبير</b><span data-en="over $40k">أكتر من 40 ألف دولار</span></div><div class="dp-n" id="m-big-n">—</div><div class="dk-bar"><i id="m-big"></i></div><div class="dp-f"><span id="m-big-b">—</span><span id="m-big-a">—</span></div></div>
+  </div>
+
+  <div class="db-news rv" id="newsCard" hidden>
+    <div class="dn-h"><span class="eyebrow" data-en="Official notices">تنويهات رسمية</span></div>
+    <div id="newsLatest"></div>
+    <details id="newsMoreWrap" hidden><summary data-en="Older notices">تنويهات أقدم</summary><ul id="newsMore"></ul></details>
+  </div>
+
+  <div class="db-2">
+    <div class="db-card rv">
+      <div class="dc-h"><h2 class="d" data-en="Most booked">الأعلى حجزاً</h2>
+        <div class="dc-tools"><div class="seg sm" id="segPeriod"><button type="button" data-v="day" class="on" data-en="Day">اليوم</button><button type="button" data-v="all" data-en="All">الطرح كله</button></div>
+        <div class="seg sm" id="segLevel"><button type="button" data-v="city" class="on" data-en="Cities">المدن</button><button type="button" data-v="zone" data-en="Zones">المناطق</button></div></div></div>
+      <p class="dc-note" id="topNote"></p>
+      <div class="hbars" id="topCities"><div class="empty sm" data-en="Loading…">جاري التحميل…</div></div>
+    </div>
+    <div class="db-card rv" style="--dl:.08s">
+      <div class="dc-h"><h2 class="d" id="dayTitle" data-en="Today’s bookings">حجوزات النهارده</h2>
+        <div class="daypick"><button type="button" id="dPrev" aria-label="اليوم اللي قبله">›</button><input type="date" id="dPick" aria-label="اختار يوم"><button type="button" id="dNext" aria-label="اليوم اللي بعده">‹</button></div></div>
+      <p class="dc-note"><span id="dayNote"></span> <b id="today-count"></b></p>
+      <ul class="dlist2" id="today"><li class="empty sm">جاري التحميل…</li></ul>
+    </div>
+  </div>
+
+  <div class="db-card db-cities rv">
+    <div class="dc-h"><div><h2 class="d" data-en="Cities, projects and zones">المدن والمشاريع والمناطق</h2><p class="dc-note" data-en="Tap a city to open its projects and zones.">دوس على أي مدينة علشان تفتح مشاريعها ومناطقها.</p></div></div>
+    <div class="filters db-f">
+      <div class="multi"><button type="button" class="sel multi-btn" id="cityBtn" aria-haspopup="listbox" aria-expanded="false"><span id="cityBtnText">كل المدن</span> ▾</button>
+        <div class="multi-pop" id="cityPop" hidden><div class="multi-list" id="cityList"></div><div class="multi-act"><button type="button" class="btn btn-line" id="cityClear" data-en="Clear">مسح</button><button type="button" class="btn btn-gold" id="cityDone" data-en="Done">تم</button></div></div></div>
+      <input class="sel dq" id="q" type="search" placeholder="ابحث باسم مشروع أو منطقة…" data-en-ph="Search a project or zone…">
+      <select class="sel" id="sortSel" aria-label="ترتيب"><option value="total_plots">الأكثر قطعاً</option><option value="available">الأكثر متاحاً</option><option value="booked">الأكثر حجزاً</option><option value="pct">أعلى نسبة حجز</option><option value="city">أبجدي</option></select>
     </div>
     <div class="chips" id="chips"></div>
-    <div class="tbl-wrap"><table>
-      <thead><tr>
-        <th data-k="city">المدينة / المشروع / المنطقة</th>
-        <th data-k="total_plots" class="hide-sm">الإجمالي</th>
-        <th data-k="booked">محجوز</th>
-        <th data-k="available">متاح</th>
-        <th data-k="pct">نسبة الحجز</th>
-      </tr></thead>
-      <tbody id="cities"><tr><td colspan="5" class="empty">جاري التحميل…</td></tr></tbody>
-    </table></div>
-  </section>
-</main>
+    <div class="ctbl"><table><thead><tr><th data-k="city" data-en="City / project / zone">المدينة / المشروع / المنطقة</th><th data-k="total_plots" class="nm hide-sm" data-en="Total">الإجمالي</th><th data-k="booked" class="nm" data-en="Booked">محجوز</th><th data-k="available" class="nm" data-en="Available">متاح</th><th data-k="pct" data-en="Booked %">نسبة الحجز</th></tr></thead>
+      <tbody id="cities"><tr><td colspan="5" class="empty sm">جاري التحميل…</td></tr></tbody></table></div>
+  </div>
 
-<footer><div class="wrap">
-  <img src="logo.png" alt="AG">
-  <div><b>أحمد جاب الله</b> — مستشار عقاري<br><small style="color:var(--ink-3)">البيانات محدّثة تلقائيًا على مدار اليوم.</small></div>
-  <div class="cta"><a class="tg-btn" href="https://t.me/BEITALWATANAG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.8 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.9 13 2.4 11.6c-1-.3-1-1 .2-1.4L20.6 3.2c.8-.3 1.6.2 1.3 1.1z"/></svg><span>قناة التليجرام</span></a><a class="btn-wa" href="https://wa.me/201009566779" target="_blank" rel="noopener">واتساب</a><a class="btn-call" href="tel:01009566779">01009566779</a></div>
-</div></footer>
-<div class="tip" id="tip"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script>
-const SUPABASE_URL = "https://data.ahmedgaballah.net";
-const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im11cG1rZWN4Z25pY2ttYmR2bG5vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk5OTY3NTAsImV4cCI6MjEwNTU3Mjc1MH0.Y5fHBT7cRfYB-CG2v674l_FH7kYs7ZQjE5bd5bQ0AzI";
-
-const $ = id => document.getElementById(id);
-const fmt = n => (n == null ? "—" : Number(n).toLocaleString("en-US"));
-const pctOf = (b, t) => (t ? (100 * b / t) : 0);
-const pctTxt = p => (p >= 10 || p === 0 ? p.toFixed(0) : p.toFixed(1)) + "%";
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const cairo = (iso, opts) => new Date(iso).toLocaleString("ar-EG", Object.assign({timeZone:"Africa/Cairo"}, opts));
-const zoneLabel = z => z.zone_name ? z.zone_name : "منطقة رقم " + z.zone_id;
-
-const REST = SUPABASE_URL + "/rest/v1/";
-async function get(path){
-  const r = await fetch(REST + path, {headers:{apikey:SUPABASE_ANON, Authorization:"Bearer " + SUPABASE_ANON}, cache:"no-store"});
-  if (!r.ok) throw new Error(path + " → " + r.status);
-  return r.json();
-}
-
-let state = {cities:[], projects:[], zones:[], open:new Set(), pick:new Set(), sortK:"total_plots", dir:-1, q:""};
-
-function bar(b, t){
-  const p = pctOf(b, t);
-  return `<div class="pct" data-tip="${fmt(b)} محجوز من ${fmt(t)}"><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div><span>${pctTxt(p)}</span></div>`;
-}
-function badge(b, t){
-  if (t && b >= t) return ` <span class="badge full">مكتمل</span>`;
-  if (t && b / t >= 0.5) return ` <span class="badge hot">حجز عالي</span>`;
-  return "";
-}
-
-/* city multi-select */
-function cityBtnLabel(){
-  const n = state.pick.size;
-  return !n ? "كل المدن" : n === 1 ? [...state.pick][0] : `${n} مدن`;
-}
-function renderCityMulti(){
-  $("cityBtnText").textContent = cityBtnLabel();
-  $("cityBtn").classList.toggle("has-value", state.pick.size > 0);
-  const names = state.cities.map(c => c.city).sort((a,b) => a.localeCompare(b, "ar"));
-  $("cityList").innerHTML = names.map(c => `<label class="multi-opt"><input type="checkbox" value="${esc(c)}" ${state.pick.has(c) ? "checked" : ""}><span>${esc(c)}</span></label>`).join("");
-  $("chips").innerHTML = [...state.pick].map(c => `<span class="chip">${esc(c)}<button type="button" data-rm="${esc(c)}" aria-label="إزالة">×</button></span>`).join("");
-}
-
-function renderCities(){
-  const q = state.q.trim();
-  const projByCity = {}, zoneByProj = {};
-  state.projects.forEach(p => (projByCity[p.city] ??= []).push(p));
-  state.zones.forEach(z => (zoneByProj[z.city + "|" + z.project] ??= []).push(z));
-  const projHit = p => (p.project || "").includes(q) || (zoneByProj[p.city + "|" + p.project] || []).some(z => (z.zone_name || "").includes(q));
-  let rows = state.cities.map(c => ({...c, pct: pctOf(c.booked, c.total_plots)}));
-  if (state.pick.size) rows = rows.filter(c => state.pick.has(c.city));
-  if (q) rows = rows.filter(c => c.city.includes(q) || (projByCity[c.city] || []).some(projHit));
-  const k = state.sortK, d = state.dir;
-  rows.sort((a,b) => k === "city" ? a.city.localeCompare(b.city, "ar") * (d === -1 ? 1 : -1) : (b[k] - a[k]) * (d === -1 ? 1 : -1));
-  document.querySelectorAll("th[data-k]").forEach(th => th.removeAttribute("aria-sort"));
-  const th = document.querySelector(`th[data-k="${k}"]`); if (th) th.setAttribute("aria-sort", d === -1 ? "descending" : "ascending");
-  if (!rows.length){ $("cities").innerHTML = `<tr><td colspan="5" class="empty">مفيش نتايج</td></tr>`; return; }
-  let html = "";
-  for (const c of rows){
-    const open = state.open.has(c.city) || (q && !c.city.includes(q)) || state.pick.size === 1;
-    html += `<tr class="city${open ? " open" : ""}" data-city="${esc(c.city)}">
-      <td><span class="caret">◂</span>${esc(c.city)}${badge(c.booked, c.total_plots)}</td><td class="n muted hide-sm">${fmt(c.total_plots)}</td>
-      <td class="n">${fmt(c.booked)}</td><td class="n muted">${fmt(c.available)}</td><td>${bar(c.booked, c.total_plots)}</td></tr>`;
-    if (!open) continue;
-    const projs = (projByCity[c.city] || []).filter(p => !q || c.city.includes(q) || projHit(p)).sort((a,b) => b.total_plots - a.total_plots);
-    for (const p of projs){
-      html += `<tr class="proj"><td>${esc(p.project || "—")}${badge(p.booked, p.total_plots)}</td><td class="n muted hide-sm">${fmt(p.total_plots)}</td>
-        <td class="n">${fmt(p.booked)}</td><td class="n muted">${fmt(p.available)}</td><td>${bar(p.booked, p.total_plots)}</td></tr>`;
-      const zs = (zoneByProj[c.city + "|" + p.project] || []).sort((a,b) => zoneLabel(a).localeCompare(zoneLabel(b), "ar", {numeric:true}));
-      if (zs.length > 1) for (const z of zs){
-        html += `<tr class="zone"><td>${esc(zoneLabel(z))}</td><td class="n muted hide-sm">${fmt(z.total_plots)}</td>
-          <td class="n">${fmt(z.booked)}</td><td class="n muted">${fmt(z.available)}</td><td>${bar(z.booked, z.total_plots)}</td></tr>`;
-      }
-    }
-  }
-  $("cities").innerHTML = html;
-}
-
-const topView = { period: "day", level: "city" };
-function topBars(items, tip){
-  if (!items.length) return "";
-  const max = items[0].n;
-  return items.map(it => `<div class="hb" data-tip="${esc(tip(it))}">
-    <span class="n">${esc(it.label)}${it.sub ? `<small>${esc(it.sub)}</small>` : ""}</span><span class="track"><i style="width:${100 * it.n / max}%"></i></span><span class="v">${fmt(it.n)}</span></div>`).join("");
-}
-function renderTop(){
-  let items = [], note = "", tip;
-  if (topView.period === "all"){
-    if (topView.level === "city"){
-      items = [...state.cities].filter(c => c.booked > 0).map(c => ({label: c.city, n: c.booked, total: c.total_plots}));
-    } else {
-      items = [...(state.zones || [])].filter(z => z.booked > 0)
-        .map(z => ({label: z.zone_name || z.project, sub: z.city + (z.zone_name ? " · " + z.project : ""), n: z.booked, total: z.total_plots}));
-    }
-    tip = it => `${it.label}: ${fmt(it.n)} محجوز من ${fmt(it.total)} (${pctTxt(pctOf(it.n, it.total))})`;
-    note = "كل الحجوزات من أول الطرح";
-  } else {
-    const rows = state.dayRows || [];
-    const m = new Map();
-    rows.forEach(r => {
-      const key = topView.level === "city" ? r.city : r.city + "|" + (r.zone_name || r.project);
-      const it = m.get(key) || {label: topView.level === "city" ? r.city : (r.zone_name || r.project),
-                                sub: topView.level === "city" ? "" : r.city + (r.zone_name ? " · " + (r.project || "") : ""), n: 0};
-      it.n++; m.set(key, it);
-    });
-    items = [...m.values()];
-    tip = it => `${it.label}: ${fmt(it.n)} قطعة اتحجزت في اليوم ده`;
-    note = state.dayLabel ? `${state.dayLabel} — ${fmt(rows.length)} قطعة · بيتغير مع اليوم اللي تختاره في الحجوزات` : "";
-  }
-  items.sort((a, b) => b.n - a.n);
-  const shown = items.slice(0, 10);
-  $("topNote").textContent = note + (items.length > 10 ? ` · أعلى 10 من ${fmt(items.length)}` : "");
-  $("topCities").innerHTML = shown.length ? topBars(shown, tip)
-    : `<div class="empty">${topView.period === "day" ? "مفيش حجوزات في اليوم ده لسه" : "لسه مفيش حجوزات"}</div>`;
-}
-function wireSeg(id, key){
-  $(id).addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    topView[key] = b.dataset.v;
-    $(id).querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-    renderTop();
-  });
-}
-wireSeg("segPeriod", "period"); wireSeg("segLevel", "level");
-
-/* ---- bookings by allocation day ----
-   NUCA releases plots at 11:00 Cairo, Sunday–Thursday, except official holidays.
-   An allocation day runs from its 11:00 until the next allocation day's 11:00, so
-   late-night / weekend / holiday bookings count for the last allocation day. */
-const ALLOC_HOUR = 10, OFF_WEEKDAYS = [5, 6]; // Fri, Sat (JS: Sun=0)
-let HOLIDAYS = new Set(["2026-10-08"]);
-const cairoDate = (ms) => new Intl.DateTimeFormat("en-CA", {timeZone:"Africa/Cairo"}).format(new Date(ms));
-function cairoOffsetMin(dayStr){
-  const part = new Intl.DateTimeFormat("en-US", {timeZone:"Africa/Cairo", timeZoneName:"shortOffset"})
-    .formatToParts(new Date(dayStr + "T12:00:00Z")).find(p => p.type === "timeZoneName").value; // "GMT+3"
-  const m = part.match(/GMT([+-]\d+)(?::(\d+))?/);
-  return m ? (parseInt(m[1], 10) * 60 + Math.sign(parseInt(m[1], 10)) * parseInt(m[2] || "0", 10)) : 120;
-}
-function shiftDay(dayStr, n){
-  const [y, mo, d] = dayStr.split("-").map(Number);
-  return new Date(Date.UTC(y, mo - 1, d + n)).toISOString().slice(0, 10);
-}
-const isAllocDay = (d) => !OFF_WEEKDAYS.includes(new Date(d + "T12:00:00Z").getUTCDay()) && !HOLIDAYS.has(d);
-function allocOnOrBefore(d){ for (let i = 0; i < 60 && !isAllocDay(d); i++) d = shiftDay(d, -1); return d; }
-function nextAlloc(d){ d = shiftDay(d, 1); for (let i = 0; i < 60 && !isAllocDay(d); i++) d = shiftDay(d, 1); return d; }
-function prevAlloc(d){ return allocOnOrBefore(shiftDay(d, -1)); }
-// Cairo date of (now - 11h) -> last allocation day whose 11:00 has passed
-const currentAlloc = () => allocOnOrBefore(cairoDate(Date.now() - ALLOC_HOUR * 3600000));
-function allocStartUTC(d){
-  const [y, mo, dd] = d.split("-").map(Number);
-  return Date.UTC(y, mo - 1, dd, ALLOC_HOUR) - cairoOffsetMin(d) * 60000;
-}
-const dayLabel = (d, opts) => new Date(d + "T12:00:00Z").toLocaleDateString("ar-EG", Object.assign({timeZone:"UTC"}, opts));
-async function loadHolidays(){
-  try { const rows = await get("no_allocation_days?select=day"); HOLIDAYS = new Set(rows.map(r => r.day)); /* the table is the source of truth */ }
-  catch (e) { console.warn("holidays table not available yet", e); }
-}
-
-let viewDay = null;
-async function loadDay(dayStr){
-  const cur = currentAlloc();
-  if (dayStr > cur) dayStr = cur;
-  dayStr = allocOnOrBefore(dayStr);
-  viewDay = dayStr;
-  const isCur = dayStr === cur;
-  $("dPick").value = dayStr; $("dPick").max = cairoDate(Date.now()); $("dPick").min = cairoDate(Date.now() - 7 * 864e5);
-  $("dNext").disabled = isCur; $("dPrev").disabled = dayStr <= $("dPick").min;
-  $("dayTitle").textContent = (isCur && dayStr === cairoDate(Date.now())) ? "حجوزات النهارده"
-    : "حجوزات تخصيص " + dayLabel(dayStr, {weekday:"long", day:"numeric", month:"long"});
-  $("dayNote").textContent = `من ${ALLOC_HOUR} الصبح ${dayLabel(dayStr, {weekday:"long"})} لحد ${ALLOC_HOUR} الصبح ${dayLabel(nextAlloc(dayStr), {weekday:"long"})}`;
-  $("today").innerHTML = `<li class="empty">جاري التحميل…</li>`;
-  try {
-    const from = new Date(allocStartUTC(dayStr)).toISOString(), to = new Date(allocStartUTC(nextAlloc(dayStr))).toISOString();
-    const ch = await get(`plot_changes?select=plot_id,created_at&type=eq.status&to_value=eq.unavailable` +
-      `&created_at=gte.${encodeURIComponent(from)}&created_at=lt.${encodeURIComponent(to)}&order=created_at.desc&limit=2000`);
-    const when = {};
-    ch.forEach(c => { if (!when[c.plot_id]) when[c.plot_id] = c.created_at; });
-    const ids = Object.keys(when), plots = [];
-    for (let i = 0; i < ids.length; i += 40){
-      const list = ids.slice(i, i + 40).map(x => '"' + x.replace(/"/g, '\\"') + '"').join(",");
-      plots.push(...await get(`plots?select=id,city,project,zone_name,block,plot_number,area_sqm,down_payment,down_payment_type&id=in.(${encodeURIComponent(list)})`));
-    }
-    if (viewDay !== dayStr) return; // user moved on
-    const rows = plots.map(p => ({...p, booked_at: when[p.id], late: cairoDate(when[p.id]) !== dayStr}))
-      .sort((a, b) => b.booked_at.localeCompare(a.booked_at));
-    renderToday(rows, isCur);
-    state.dayRows = rows;
-    state.dayLabel = (isCur && dayStr === cairoDate(Date.now())) ? "النهارده" : "تخصيص " + dayLabel(dayStr, {weekday:"long", day:"numeric", month:"long"});
-    renderTop();
-    if (isCur) $("k-today").textContent = fmt(rows.length);
-  } catch (e) {
-    console.error(e);
-    $("today").innerHTML = `<li class="empty">مقدرناش نحمّل حجوزات اليوم ده — جرّب تاني</li>`;
-  }
-}
-
-function renderToday(list, isCur = true){
-  const late = list.filter(b => b.late).length;
-  $("today-count").textContent = list.length ? `${fmt(list.length)} قطعة` + (late ? ` · ${fmt(late)} متأخر` : "") : "";
-  if (!list.length){ $("today").innerHTML = `<li class="empty">${isCur ? "لسه مفيش حجوزات جديدة في تخصيص النهارده" : "مفيش حجوزات اتسجلت في اليوم ده"}</li>`; return; }
-  $("today").innerHTML = list.slice(0, 300).map(b => `<li${b.late ? ' class="is-late"' : ""}>
-    <span class="when">${cairo(b.booked_at, {hour:"numeric", minute:"2-digit"})}${b.late ? `<small>${cairo(b.booked_at, {weekday:"short"})}</small>` : ""}</span>
-    <div class="what"><b>${esc(b.city)}</b>${b.late ? '<span class="tag late">⏰ متأخر</span>' : ""}${b.down_payment_type === "big" ? '<span class="tag big">مقدم كبير</span>' : b.down_payment_type === "low" ? '<span class="tag low">مقدم صغير</span>' : ""}
-      <div class="sub">${esc(b.project || "")}${b.zone_name && b.zone_name !== b.project ? " · " + esc(b.zone_name) : ""}</div>
-      <div class="sub">${b.block && b.block !== b.project && String(b.block).length <= 15 ? "بلوك " + esc(b.block) + " · " : ""}قطعة ${esc(b.plot_number)}${b.area_sqm ? " · " + fmt(Math.round(b.area_sqm)) + " م²" : ""}${b.down_payment ? " · مقدم $" + fmt(Math.round(b.down_payment)) : ""}</div></div></li>`).join("");
-}
-
-async function loadNews(){
-  try {
-    const rows = await get("nuca_news?select=nid,title,summary,body,news_date,url,first_seen&order=nid.desc&limit=8");
-    if (!rows.length){ $("newsCard").hidden = true; return; }
-    const [a, ...rest] = rows;
-    const fresh = Date.now() - new Date(a.first_seen).getTime() < 24 * 3600 * 1000;
-    const text = (a.body && a.body.length > a.title.length) ? a.body : (a.summary || "");
-    $("newsLatest").innerHTML = `<b>${esc(a.title)}</b>${text && text !== a.title ? `<p>${esc(text)}</p>` : ""}
-      <div class="news-meta">${fresh ? '<span class="new">جديد</span>' : ""}<span>${esc(a.news_date || "")}</span>
-      ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">على موقع الهيئة ↗</a>` : ""}</div>`;
-    $("newsMore").innerHTML = rest.map(n => `<li>${esc(n.title)}<small>${esc(n.news_date || "")}</small></li>`).join("");
-    $("newsMoreWrap").hidden = !rest.length;
-    $("newsCard").hidden = false;
-  } catch (e) { $("newsCard").hidden = true; }
-}
-
-async function load(){
-  loadNews();
-  try {
-    const [ov, cities, projects, zones, today, runs] = await Promise.all([
-      get("v_stats_overall"), get("v_stats_by_city"), get("v_stats_by_project"),
-      get("v_stats_by_zone"), get("v_today_bookings?select=plot_id&limit=1000"),
-      get("scrape_runs?select=finished_at,status&status=neq.fail&order=id.desc&limit=1"),
-    ]);
-    const o = ov[0] || {};
-    const bp = pctOf(o.booked, o.total_plots);
-    $("k-total").textContent = fmt(o.total_plots);
-    $("k-cities").textContent = cities.length ? `في ${fmt(cities.length)} مدينة` : "";
-    $("k-avail").textContent = fmt(o.available);
-    $("k-booked").textContent = fmt(o.booked);
-    $("k-booked-bar").style.width = Math.min(100, bp) + "%";
-    $("k-booked-pct").textContent = o.total_plots ? pctTxt(bp) + " من الإجمالي" : "";
-    $("k-today").textContent = fmt(o.booked_today ?? today.length);
-    for (const [key, tot, bk] of [["low", o.low_dp_total, o.low_dp_booked], ["big", o.big_dp_total, o.big_dp_booked]]){
-      $("m-" + key + "-n").innerHTML = `${fmt((tot || 0) - (bk || 0))} <span>متاح من ${fmt(tot)}</span>`;
-      $("m-" + key).style.width = Math.min(100, pctOf(bk, tot)) + "%";
-      $("m-" + key + "-b").textContent = `${fmt(bk)} محجوز`;
-      $("m-" + key + "-a").textContent = `${pctTxt(pctOf(bk, tot))} نسبة الحجز`;
-    }
-    state.cities = cities; state.projects = projects; state.zones = zones;
-    renderCityMulti(); renderCities(); renderTop();
-    if (!viewDay || viewDay === currentAlloc() || viewDay > currentAlloc()) loadDay(currentAlloc());
-    const last = runs[0]?.finished_at || o.last_update;
-    $("updated").textContent = last ? "آخر تحديث " + cairo(last, {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"}) : "مفيش بيانات لسه";
-    $("err").style.display = "none";
-  } catch (e) {
-    console.error(e);
-    $("err").textContent = "حصلت مشكلة في تحميل البيانات — هنحاول تاني تلقائيًا.";
-    $("err").style.display = "block";
-  }
-}
-
-$("dPrev").addEventListener("click", () => loadDay(prevAlloc(viewDay || currentAlloc())));
-$("dNext").addEventListener("click", () => loadDay(nextAlloc(viewDay || currentAlloc())));
-$("dPick").addEventListener("change", e => { const v = e.target.value; if (v) loadDay(v < e.target.min ? e.target.min : v); });
-
-/* theme */
-function paintThemeBtn(){
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  $("themeBtn").textContent = dark ? "☀" : "☾";
-  $("themeBtn").title = dark ? "الوضع الفاتح" : "الوضع الغامق";
-}
-$("themeBtn").addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
-  try { localStorage.setItem("ag-theme", next); } catch (e) {}
-  paintThemeBtn();
-});
-paintThemeBtn();
-
-/* interactions */
-$("cities").addEventListener("click", e => {
-  const tr = e.target.closest("tr.city"); if (!tr) return;
-  const c = tr.dataset.city; state.open.has(c) ? state.open.delete(c) : state.open.add(c); renderCities();
-});
-document.querySelectorAll("th[data-k]").forEach(th => th.addEventListener("click", () => {
-  const k = th.dataset.k; state.dir = state.sortK === k ? -state.dir : -1; state.sortK = k;
-  $("sortSel").value = k; renderCities();
-}));
-$("sortSel").addEventListener("change", e => { state.sortK = e.target.value; state.dir = -1; renderCities(); });
-$("q").addEventListener("input", e => { state.q = e.target.value; renderCities(); });
-(function(){
-  const btn = $("cityBtn"), pop = $("cityPop");
-  const open = v => { pop.hidden = !v; btn.setAttribute("aria-expanded", v); };
-  btn.addEventListener("click", e => { e.stopPropagation(); open(pop.hidden); });
-  pop.addEventListener("click", e => e.stopPropagation());
-  document.addEventListener("click", () => open(false));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") open(false); });
-  $("cityList").addEventListener("change", e => {
-    e.target.checked ? state.pick.add(e.target.value) : state.pick.delete(e.target.value);
-    $("cityBtnText").textContent = cityBtnLabel(); btn.classList.toggle("has-value", state.pick.size > 0);
-    $("chips").innerHTML = [...state.pick].map(c => `<span class="chip">${esc(c)}<button type="button" data-rm="${esc(c)}" aria-label="إزالة">×</button></span>`).join("");
-    renderCities();
-  });
-  $("cityClear").addEventListener("click", () => { state.pick.clear(); renderCityMulti(); renderCities(); });
-  $("cityDone").addEventListener("click", () => open(false));
-  $("chips").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (!b) return; state.pick.delete(b.dataset.rm); renderCityMulti(); renderCities(); });
-})();
-const tip = $("tip");
-document.addEventListener("mousemove", e => {
-  const t = e.target.closest("[data-tip]");
-  if (!t){ tip.style.opacity = 0; return; }
-  tip.textContent = t.dataset.tip; tip.style.opacity = 1;
-  tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12)) + "px"; tip.style.top = (e.clientY + 16) + "px";
-});
-
-/* live: Supabase Realtime + polling fallback */
-let timer;
-const refreshSoon = () => { clearTimeout(timer); timer = setTimeout(load, 1500); };
-loadHolidays().then(load);
-setInterval(load, 5 * 60 * 1000);
-try {
-  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
-  sb.channel("live").on("postgres_changes", {event:"*", schema:"public", table:"plot_changes"}, refreshSoon)
-    .on("postgres_changes", {event:"*", schema:"public", table:"scrape_runs"}, refreshSoon)
-    .subscribe(s => $("dot").classList.toggle("on", s === "SUBSCRIBED"));
-} catch (e) { console.warn("realtime off", e); }
-</script>
-<script src="/ag-ui.js?v=1" defer></script>
+  <div class="db-cta">
+    <a href="offer.html" class="dcta rv"><b data-en="Booked a plot and want to sell?">حجزت قطعة وعايز تبيعها؟</b><span data-en="List it privately. Your number and plot location stay hidden.">اعرضها بسرية، رقمك ومكان قطعتك مش بيتنشروا.</span><em data-en="List your plot →">اعرض قطعتك ←</em></a>
+    <a href="https://t.me/BEITALWATANAG" target="_blank" rel="noopener" class="dcta tg rv" style="--dl:.08s"><b data-en="Bookings as they happen">الحجوزات أول بأول</b><span data-en="Every booked plot is posted to the channel, with a summary every night.">كل قطعة بتتحجز بتنزل على القناة، وملخص كل يوم بالليل.</span><em data-en="Follow the channel ↗">تابع القناة ↖</em></a>
+  </div>
+</div></section>
+<div class="mbar"><a href="plots.html" class="btn btn-line" data-i18n="mb1">قطع للبيع</a><a href="about.html#contact" class="btn btn-gold" data-i18n="mb2">اطلب استشارة</a></div>
+<footer>
+  <div class="bigname rv"><span class="bn-en">Ahmed Gaballah</span><span class="bn-ar">أحمد جاب الله · مستشار عقاري</span></div>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><a href="./" class="brand"><span class="logo" role="img" aria-label="AG"></span><span><b data-i18n="name">أحمد جاب الله</b><small data-i18n="role">مستشار عقاري · القاهرة الجديدة</small></span></a>
+        <p style="color:var(--muted);font-size:14px;margin-top:16px;max-width:320px" data-i18n="f_about">مستشار عقاري مستقل متخصص في أراضي بيت الوطن والقاهرة الجديدة.</p></div>
+      <div><h4 data-i18n="f1">الموقع</h4><a href="plots.html" data-i18n="nav1">قطع للبيع</a><a href="offer.html" data-i18n="sellp">اعرض قطعتك</a><a href="news.html" data-i18n="nav2">الأخبار</a><a href="tools.html" data-i18n="nav4">الأدوات</a><a href="about.html" data-i18n="nav5">عنّي</a></div>
+      <div><h4 data-i18n="f2">بيت الوطن</h4><a href="/dashboard" data-i18n="c1">الداشبورد</a><a href="/maps" data-i18n="c2">الخرايط</a><a href="/faq" data-i18n="c4">الأسئلة الشائعة</a><a href="docs.html" data-en="Booklets and documents">كراسات الشروط</a><a href="offer.html" data-i18n="sellp">اعرض قطعتك</a></div>
+      <div><h4 data-i18n="f3">تابعني</h4><a href="https://t.me/BEITALWATANAG" data-i18n="tg">قناة التليجرام</a><a href="https://instagram.com/ahmed.gaballah1">Instagram</a></div>
+    </div>
+    <div class="kw"><h4 data-i18n="kw_t">عمليات بحث شائعة</h4><div><a href="beit-al-watan.html">أراضي بيت الوطن</a><a href="beit-al-watan.html#p11">بيت الوطن المرحلة 11</a><a href="beit-al-watan.html#p12">بيت الوطن المرحلة 12</a><a href="beit-al-watan.html">أراضي المصريين في الخارج</a><a href="news-alternatives.html">بدائل رصيد بيت الوطن</a><a href="plots.html">قطع أراضي للبيع</a><a href="plots.html">أراضي أكتوبر الجديدة</a><a href="plots.html">أراضي حدائق العاشر</a><a href="plots.html">أراضي سفنكس الجديدة</a><a href="tools.html">حاسبة أقساط الأراضي</a><a href="/maps">خرائط بيت الوطن</a><a href="about.html">مستشار عقاري القاهرة الجديدة</a></div></div>
+    <div class="legal"><span data-i18n="legal">الموقع مستقل وغير تابع لهيئة المجتمعات العمرانية الجديدة.</span><span><a href="privacy.html" data-en="Privacy policy">سياسة الخصوصية</a> · © 2026 Ahmed Gaballah</span></div>
+  </div>
+</footer>
+<script src="assets/site.js?v=1797426280"></script>
+<script src="assets/dash.js?v=1797426280"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 (function(){
 const T={
 ar:{name:"أحمد جاب الله",role:"مستشار عقاري · القاهرة الجديدة",nav1:"قطع للبيع",nav2:"الأخبار",nav3:"بيت الوطن",nav4:"الأدوات",nav5:"عنّي",cta:"تواصل معايا",
-h_eye:"للمصريين في الخارج · المرحلة 11 وكل المراحل",h1:[["كل","اللي","محتاجه","في","بيت\u00a0الوطن"],["في","مكان","واحد."]],h_lead:"حجوزات المرحلة 11، الخرايط، كراسات الشروط، حاسبة الأقساط، وقطع معروضة من أصحابها. ولو محتار، اسألني.",
+h_eye:"للمصريين في الخارج · المرحلة 11 والمراحل الجاية",h1:[["كل","اللي","محتاجه","في","بيت\u00a0الوطن"],["في","مكان","واحد."]],h_lead:"مرجعك في بيت الوطن من المرحلة 11 وللمراحل الجاية: الخرايط، والحجوزات، وكراسات الشروط، وحاسبة الأقساط، وقطع معروضة من أصحابها. ولو محتاج رأي قبل ما تقرر، اسألني.",
 s_city:"المدينة",q1:"عايز أشتري",q1s:"قطع للبيع",q2:"عايز أبيع",q2s:"اعرض قطعتك",q3:"احسب أقساطك",q3s:"حاسبات سهلة",q4:"المرحلة 11",q4s:"الداشبورد",mb1:"قطع للبيع",mb2:"اطلب استشارة",s_budget:"المقدم",s_go:"ابحث عن قطعة",pl_live:"المرحلة 11 · النتيجة النهائية",pl_zone:"مخطط توضيحي",lg1:"متاح",lg2:"محجوز",
 toastC:(c,b,t)=>`<b>${c}</b>: اتحجز ${b} من ${t}`,toastS:c=>`<b>${c}</b> اتحجزت بالكامل`,facts:["<b>19 مدينة</b> اتحجزت بالكامل","<b>الشروق</b> خلصت في آخر أسبوع","<b>أكتوبر الجديدة</b> كانت الأعلى حجزاً في آخر أسبوع","<b>1,022 قطعة</b> اتحجزت في آخر أسبوع"],
 marq:["أكتوبر الجديدة","حدائق العاشر","سفنكس الجديدة","السادات","الشروق","العاشر من رمضان","العبور الجديدة","أسيوط الجديدة","بدر","المنيا الجديدة"],
@@ -24,7 +24,7 @@ cities:["كل المدن","أكتوبر الجديدة","حدائق العاشر
 budgets:["أي مقدم","أقل من 20 ألف $","20 – 30 ألف $","30 – 40 ألف $","أكتر من 40 ألف $"],
 types:["عايز أشتري قطعة","عايز أبيع قطعتي","استشارة قبل الحجز"]},
 en:{name:"Ahmed Gaballah",role:"Real Estate Consultant · New Cairo",nav1:"Plots for Sale",nav2:"News",nav3:"Beit Al Watan",nav4:"Tools",nav5:"About",cta:"Get in touch",
-h_eye:"For Egyptians abroad · Phase 11 and every phase",h1:[["Everything","Beit\u00a0Al\u00a0Watan,"],["in","one","place."]],h_lead:"Phase 11 bookings, maps, conditions booklets, the installments calculator and plots listed by their owners. Not sure? Just ask me.",
+h_eye:"For Egyptians abroad · Phase 11 and the phases ahead",h1:[["Everything","Beit\u00a0Al\u00a0Watan,"],["in","one","place."]],h_lead:"Your Beit Al Watan reference, from Phase 11 to the phases ahead: maps, bookings, conditions booklets, the installments calculator and plots listed by their owners. Need advice before you decide? Ask me.",
 s_city:"City",q1:"Buy a plot",q1s:"Plots for sale",q2:"Sell my plot",q2s:"List your plot",q3:"Calculators",q3s:"Installments & more",q4:"Phase 11",q4s:"Live dashboard",mb1:"Plots for sale",mb2:"Get advice",s_budget:"Down payment",s_go:"Find a plot",pl_live:"Phase 11 · final result",pl_zone:"Illustrative plan",lg1:"Available",lg2:"Booked",
 toastC:(c,b,t)=>`<b>${c}</b>: ${b} of ${t} booked`,toastS:c=>`<b>${c}</b> is fully booked`,facts:["<b>19 cities</b> fully booked","<b>El Shorouk</b> sold out in the final week","<b>New October</b> led bookings in the final week","<b>1,022 plots</b> booked in the final week"],
 marq:["New October","Hadayek El Asher","New Sphinx","Sadat","El Shorouk","10th of Ramadan","New Obour","New Assiut","Badr","New Minya"],

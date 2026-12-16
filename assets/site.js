@@ -88,6 +88,21 @@ function lots(){
 }
 const feats=x=>String(x.features||'').split(/\s+/).filter(Boolean).map(f=>f.replace(/_/g,' '));
 const FEAT_EN={'ناصية':'Corner','على حديقة':'Garden view','على شارع رئيسي':'Main street','واجهة بحري':'North-facing','واجهة قبلي':'South-facing','واجهة شرقي':'East-facing','على فاصل':'On a green divider','على ميدان':'On a square','إطلالة':'Open view'};
+function mapUrl(l){return !l?'':l.map_area?`maps.html?city=${encodeURIComponent(l.city)}&area=${encodeURIComponent(l.map_area)}`:l.map_group?`maps.html?city=${encodeURIComponent(l.city)}&group=${encodeURIComponent(l.map_group)}`:''}
+document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('.lr-map');if(!m)return;e.preventDefault();e.stopPropagation();location.href=m.dataset.href});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const m=e.target.closest&&e.target.closest('.lr-map');if(m){e.preventDefault();location.href=m.dataset.href}});
+function foldGroups(root){if(!root||innerWidth>640)return;const g=root.querySelectorAll('.lgroup');if(g.length<2)return;g.forEach((x,k)=>x.classList.toggle('closed',k>0))}
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.lgroup .lg-h');if(!h||innerWidth>640||e.target.closest('a'))return;h.parentNode.classList.toggle('closed')});
+function lotRow(l,i,o){
+  const E=lang==='en',f=feats(l).map(t=>E?(FEAT_EN[t]||t):t),z=E&&l.zone_en?l.zone_en:(l.zone||'');
+  return `<a class="lrow${o&&o.zone?' wz':''}" href="plot.html?c=${encodeURIComponent(l.code||'')}" data-i="${i}">
+    ${o&&o.zone?`<div class="lr-z">${esc(z)}</div>`:''}
+    <div class="lr-k"><small>${E?'Area':'المساحة'}</small><b><bdi>${fmt(l.area)}</bdi> <span class="u">${E?'m²':'م²'}</span></b></div>
+    <div class="lr-k"><small>${E?'Down payment paid':'المقدم المدفوع'}</small><b><bdi>$${fmt(l.down)}</bdi></b></div>
+    <div class="lr-tags">${f.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+    <div class="lr-meta">${l.phase?`<span class="pc-ph${/11/.test(l.phase)?' p11':''}">${esc(l.phase)}</span>`:''}<span class="code">${esc(l.code||'')}</span>${mapUrl(l)?`<span class="lr-map" role="link" tabindex="0" data-href="${mapUrl(l)}">${E?'Zone map':'خريطة المنطقة'}</span>`:''}</div>
+    <span class="lr-go">${E?'Details & price':'التفاصيل والسعر'} <span class="arr">${E?'→':'←'}</span></span></a>`;
+}
 function lotCard(x,i,ask){
   const en=lang==='en',city=en&&x.city_en?x.city_en:x.city,zone=en&&x.zone_en?x.zone_en:(x.zone||'');
   const f=feats(x).map(t=>en?(FEAT_EN[t]||t):t);
@@ -200,6 +215,7 @@ function boot(){
   document.body.appendChild(ask);applyLang();
   if(!document.body.dataset.home)requestAnimationFrame(()=>document.body.classList.add('go'));
 }
-window.AG={$,$$,esc,fmt,enNum,t,lots,stats,lotCard,tilt,observe,bindForm,get lang(){return lang},addDict(d){Object.assign(DICT.ar,d.ar||{});Object.assign(DICT.en,d.en||{})},applyLang,RM};
+window.AG={$,$$,esc,fmt,enNum,t,lots,stats,lotCard,lotRow,mapUrl,foldGroups,feats,FEAT_EN,tilt,observe,bindForm,get lang(){return lang},addDict(d){Object.assign(DICT.ar,d.ar||{});Object.assign(DICT.en,d.en||{})},applyLang,RM};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+(function(){function c(){var a=document.querySelector('.p11nav a.on');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){var n=a.parentNode;n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',c);else c()})();

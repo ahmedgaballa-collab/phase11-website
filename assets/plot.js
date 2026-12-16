@@ -3,19 +3,35 @@ const {$,esc,fmt}=AG;
 const code=new URLSearchParams(location.search).get('c')||'';
 let X=null,ALL=[],SAMPLE=false;
 const FEAT_EN={'ناصية':'Corner','على حديقة':'Garden view','على شارع رئيسي':'Main street','واجهة بحري':'North-facing','واجهة قبلي':'South-facing','واجهة شرقي':'East-facing','على فاصل':'On a green divider','على ميدان':'On a square','إطلالة':'Open view'};
-function bigMap(k){
-  let s='<svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">';
-  for(let r=0;r<2;r++)for(let c=0;c<6;c++){const T=(c===k[0]+1&&r===k[1]);s+=`<rect class="${T?'t':'g'}" x="${90+c*72}" y="${60+r*120}" width="64" height="108" rx="3" pathLength="200"/>`}
-  s+='<path d="M0 320 H600" stroke="var(--line-2)" stroke-width="2" stroke-dasharray="8 10"/><path d="M60 0 V360 M540 0 V360" stroke="var(--line)"/><text x="300" y="350" text-anchor="middle" fill="var(--faint)" font-size="13">'+(AG.lang==='en'?'Illustrative layout':'رسم توضيحي')+'</text></svg>';
-  return s;
+function bigMap(X){
+  const E=AG.lang==='en',f=String(X.features||''),has=t=>f.includes(t);
+  const side=has('واجهة_بحري')?'N':has('واجهة_قبلي')?'S':has('واجهة_شرقي')?'E':'S';
+  const R={x:215,y:95,w:170,h:170};
+  const band=(s,cls,w,lab)=>{let x,y,W,H;if(s==='N'){x=0;y=R.y-w;W=600;H=w}else if(s==='S'){x=0;y=R.y+R.h;W=600;H=w}else if(s==='E'){x=R.x+R.w;y=0;W=w;H=360}else{x=R.x-w;y=0;W=w;H=360}
+    const tx=x+W/2,ty=y+H/2;const rot=(s==='E'||s==='W')?` transform="rotate(-90 ${tx} ${ty})"`:'';
+    return `<rect class="${cls}" x="${x}" y="${y}" width="${W}" height="${H}"/>${cls==='st'?(s==='E'||s==='W'?`<line class="stl" x1="${tx}" y1="0" x2="${tx}" y2="${ty-46}"/><line class="stl" x1="${tx}" y1="${ty+46}" x2="${tx}" y2="360"/>`:`<line class="stl" x1="0" y1="${ty}" x2="${tx-40}" y2="${ty}"/><line class="stl" x1="${tx+40}" y1="${ty}" x2="600" y2="${ty}"/>`):''}<text class="bl" x="${tx}" y="${ty+5}"${rot}>${lab}</text>`};
+  const opp={N:'S',S:'N',E:'W',W:'E'},perp={N:'W',S:'W',E:'S',W:'S'};
+  let s='<svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid meet">';
+  // neighbours for context
+  const nb=[];if(side==='N'||side==='S'){nb.push([R.x-R.w-6,R.y],[R.x+R.w+6,R.y])}else{nb.push([R.x,R.y-R.h-6],[R.x,R.y+R.h+6])}
+  if(has('ناصية'))nb.shift();
+  nb.forEach(([x,y])=>s+=`<rect class="nb" x="${x}" y="${y}" width="${R.w}" height="${R.h}" rx="4"/>`);
+  s+=band(side,'st',54,E?'Street':'شارع');
+  if(has('ناصية'))s+=band(perp[side],'st',44,E?'Side street':'شارع جانبي');
+  if(has('على_حديقة'))s+=band(has('ناصية')?opp[side]:opp[side],'gd',46,E?'Garden':'حديقة');
+  if(has('على_فاصل')&&!has('على_حديقة'))s+=band(opp[side],'gd',26,E?'Green divider':'فاصل أخضر');
+  if(has('على_ميدان'))s+=`<circle class="sq" cx="${R.x-30}" cy="${side==='N'?R.y-30:R.y+R.h+30}" r="34"/><text class="bl" x="${R.x-30}" y="${(side==='N'?R.y-30:R.y+R.h+30)+5}">${E?'Square':'ميدان'}</text>`;
+  s+=`<rect class="pl" x="${R.x}" y="${R.y}" width="${R.w}" height="${R.h}" rx="6" pathLength="200"/>
+    <text class="pa" x="${R.x+R.w/2}" y="${R.y+R.h/2+4}">${AG.fmt(X.area)}</text><text class="pu" x="${R.x+R.w/2}" y="${R.y+R.h/2+30}">${E?'m²':'م²'}</text>`;
+  s+=`<g class="cmp" transform="translate(548 52)"><circle r="24"/><path d="M0-15 6 4 0 0-6 4z"/><text y="40">${E?'N':'شمال'}</text></g>`;
+  return s+'</svg>';
 }
 function render(){
   const en=AG.lang==='en';
   if(!X){$('#pd').hidden=true;$('#pNone').hidden=false;$('#pCode').textContent=code||'—';return}
   $('#pd').hidden=false;$('#pNone').hidden=true;
   const city=en&&X.city_en?X.city_en:X.city,zone=en&&X.zone_en?X.zone_en:(X.zone||'');
-  const k=[(X.code||'').length%4,(X.area||0)%2];
-  $('#pMap').classList.remove('sk');$('#pMap').innerHTML=bigMap(k);
+  $('#pMap').classList.remove('sk');$('#pMap').innerHTML=bigMap(X)+`<p class="pm-note">${en?'Illustration based on the plot’s features, not an official map.':'رسم توضيحي حسب مميزات القطعة، مش خريطة رسمية.'} <a href="${AG.mapUrl(X)||'maps.html?city='+encodeURIComponent(X.city||'')}">${AG.mapUrl(X)?(en?'See this zone’s map':'شوف خريطة المنطقة'):(en?'See the city maps':'شوف خرايط المدينة')} ${en?'↗':'↖'}</a></p>`;
   $('#pCode').textContent=X.code||'';$('#pPhase').textContent=X.phase||'';
   $('#pCity').textContent=city;$('#pZone').textContent=zone;
   $('#pSpecs').innerHTML=`<div><small>${en?'Area':'المساحة'}</small><b>${fmt(X.area)} ${en?'m²':'م²'}</b></div><div><small>${en?'Down payment paid':'المقدم المدفوع'}</small><b>$${fmt(X.down)}</b></div><div><small>${en?'Code':'كود القطعة'}</small><b>${esc(X.code||'—')}</b></div>`;
