@@ -6,7 +6,7 @@
   var c=document.createElement('link');c.rel='stylesheet';c.href='/assets/bridge.css?v=1';head.appendChild(c);
   try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}
   var path=location.pathname.replace(/\.html$/,'').replace(/\/$/,'');
-  var L=[['/plots','قطع للبيع'],['/offer','اعرض قطعتك'],['/news','الأخبار'],['/beit-al-watan','المرحلة 11'],['/tools','الأدوات'],['/about','عنّي']];
+  var L=[['/plots','اراضي للبيع'],['/offer','اعرض قطعتك'],['/news','الأخبار'],['/beit-al-watan','المرحلة 11'],['/tools','الأدوات'],['/about','عنّي']];
   var P11=['/dashboard','/maps','/sat','/search','/faq'];
   var on=function(h){return h===path||(h==='/beit-al-watan'&&P11.indexOf(path)>-1)?' class="on"':''};
   var links=L.map(function(x){return '<a href="'+x[0]+'"'+on(x[0])+'>'+x[1]+'</a>'}).join('');

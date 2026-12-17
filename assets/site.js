@@ -10,13 +10,13 @@ const AR={'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9}
 const enNum=s=>String(s||'').replace(/[٠-٩]/g,d=>AR[d]);
 
 const COMMON={
-ar:{name:"أحمد جاب الله",role:"مستشار عقاري · القاهرة الجديدة",nav1:"قطع للبيع",nav2:"الأخبار",nav3:"بيت الوطن",nav4:"الأدوات",nav5:"عنّي",cta:"تواصل معايا",
+ar:{name:"أحمد جاب الله",role:"مستشار عقاري · القاهرة الجديدة",nav1:"اراضي للبيع",nav2:"الأخبار",nav3:"بيت الوطن",nav4:"الأدوات",nav5:"عنّي",cta:"تواصل معايا",
 f_about:"مستشار عقاري مستقل متخصص في أراضي بيت الوطن والقاهرة الجديدة.",f1:"الموقع",f2:"بيت الوطن",f3:"تابعني",tg:"قناة التليجرام",c1:"الداشبورد",c2:"الخرايط",c4:"الأسئلة الشائعة",r4:"المرحلة 12",sellp:"اعرض قطعتك",
-kw_t:"عمليات بحث شائعة",legal:"الموقع مستقل وغير تابع لهيئة المجتمعات العمرانية الجديدة.",mb1:"قطع للبيع",mb2:"اطلب استشارة",p11:"المرحلة 11",nb:"الموقع اتجدد ✦ صفحات المرحلة 11 لسه هنا زي ما هي",nbl:"افتحها",ask:"اسأل المساعد",
+kw_t:"عمليات بحث شائعة",legal:"الموقع مستقل وغير تابع لهيئة المجتمعات العمرانية الجديدة.",mb1:"اراضي للبيع",mb2:"اطلب استشارة",p11:"المرحلة 11",nb:"الموقع اتجدد ✦ صفحات المرحلة 11 لسه هنا زي ما هي",nbl:"افتحها",ask:"اسأل المساعد",
 sending:"جاري الإرسال…",sent:"وصلني طلبك، وهتواصل معاك قريب.",neterr:"مشكلة في الاتصال، جرّب تاني بعد شوية.",badphone:"اكتب رقم موبايل صحيح.",needok:"لازم توافق علشان أقدر أتواصل معاك.",sample:"بيانات تجريبية للعرض"},
 en:{name:"Ahmed Gaballah",role:"Real Estate Consultant · New Cairo",nav1:"Plots for Sale",nav2:"News",nav3:"Beit Al Watan",nav4:"Tools",nav5:"About",cta:"Get in touch",
 f_about:"Independent real estate consultant specialising in Beit Al Watan and New Cairo land.",f1:"Site",f2:"Beit Al Watan",f3:"Follow",tg:"Telegram channel",c1:"Dashboard",c2:"Maps",c4:"FAQ",r4:"Phase 12",sellp:"List your plot",
-kw_t:"Popular searches",legal:"This is an independent site, not affiliated with the New Urban Communities Authority.",mb1:"Plots for sale",mb2:"Get advice",p11:"Phase 11",nb:"The site has a new look ✦ the Phase 11 pages are still here",nbl:"Open them",ask:"Ask the helper",
+kw_t:"Popular searches",legal:"This is an independent site, not affiliated with the New Urban Communities Authority.",mb1:"Land for sale",mb2:"Get advice",p11:"Phase 11",nb:"The site has a new look ✦ the Phase 11 pages are still here",nbl:"Open them",ask:"Ask the helper",
 sending:"Sending…",sent:"Got it — I'll be in touch soon.",neterr:"Connection problem, please try again shortly.",badphone:"Please enter a valid mobile number.",needok:"Please agree so I can contact you.",sample:"Sample data for preview"}
 };
 let DICT={ar:{...COMMON.ar},en:{...COMMON.en}};
