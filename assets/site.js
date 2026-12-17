@@ -142,6 +142,14 @@ function fillStats(){
 /* lead form → submit_request */
 function phoneNorm(v){let p=enNum(v).replace(/[\s\-().]/g,'');if(/^(\+|00)20/.test(p))p='0'+p.replace(/^(\+|00)20/,'');return p}
 const phoneOk=p=>/^01[0125]\d{8}$/.test(p)||/^(\+|00)\d{8,15}$/.test(p);
+function done(f){
+  const E=lang==='en';let b=f.querySelector('.done-box');
+  if(!b){b=document.createElement('div');b.className='done-box';b.setAttribute('role','status');f.appendChild(b)}
+  b.innerHTML=`<span class="db-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>${E?'Your request was sent':'طلبك وصل'}</b><p>${E?'Thank you. I’ll get back to you myself soon — no need to send it again.':'شكراً ليك. هتواصل معاك بنفسي قريب، ومش محتاج تبعته تاني.'}</p><button type="button" class="db-again">${E?'Send another request':'ابعت طلب تاني'}</button>`;
+  f.classList.add('done');
+  b.querySelector('.db-again').addEventListener('click',()=>{f.classList.remove('done');const m=f.querySelector('.msg');if(m){m.className='msg';m.textContent=''}});
+  try{b.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}
+}
 function bindForm(f){
   const T0=Date.now();
   f.addEventListener('submit',async e=>{
@@ -159,7 +167,7 @@ function bindForm(f){
       const r=await fetch(API+'rest/v1/rpc/submit_request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_code:f.dataset.code||'',p_name:(f.elements.name.value||'').trim(),p_phone:ph,p_budget:f.elements.budget?f.elements.budget.value:'',p_note:note,p_consent:true})});
       const d=await r.json().catch(()=>({}));
       if(!r.ok||d.ok===false)throw new Error(d.error||t('neterr'));
-      set('ok',t('sent'));f.reset();f.dispatchEvent(new Event('ag:sent'));
+      set('ok',t('sent'));f.reset();done(f);f.dispatchEvent(new Event('ag:sent'));
     }catch(err){set('bad',err.message==='Failed to fetch'?t('neterr'):(err.message||t('neterr')))}
     btn.disabled=false;
   });

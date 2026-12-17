@@ -1270,3 +1270,12 @@ html[lang="en"] .agk{font-family:var(--f-en)}
  .lgroup.closed .lg-h{border-bottom:0}
  .lgroup .lg-h .lg-more{position:relative;z-index:1}
 }
+/* ---- form: clear "sent" state (no double sending) ---- */
+form.done>*:not(.done-box){display:none!important}
+.done-box{display:none}
+form.done .done-box{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:28px 18px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:18px;background:color-mix(in srgb,var(--gold) 7%,transparent);animation:hsin .4s ease}
+.done-box .db-ic{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-2,#e2c27a),var(--gold));color:#1a1408;margin-bottom:4px}
+.done-box .db-ic svg{width:30px;height:30px}
+.done-box b{font-family:var(--f-ar-d);font-size:20px}
+.done-box p{margin:0;color:var(--muted);font-size:14.5px;max-width:340px;line-height:1.7}
+.done-box .db-again{margin-top:6px;background:none;border:0;color:var(--gold-ink);font:inherit;font-size:13.5px;text-decoration:underline;cursor:pointer}
