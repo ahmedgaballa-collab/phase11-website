@@ -61,7 +61,6 @@ $('#zChips').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(
 $('#lSort').addEventListener('change',e=>{SORT=e.target.value;render()});
 $('#phChips').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;PH=b.dataset.p;render()});
 let loaded=false;document.addEventListener('ag:lang',()=>{drawZones();if(loaded)render()});
-fetch('maps/zones-lite.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!SHAPES.length&&d[C.ar])SHAPES=d[C.ar];drawZones()}).catch(()=>{});
 zonesLoad().then(z=>{ZONES=z;drawZones()});
 AG.lots().then(d=>{loaded=true;SAMPLE=d.sample;LOTS=d.lots.filter(l=>l.city===C.ar);render()});
 })();

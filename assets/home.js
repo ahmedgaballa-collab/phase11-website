@@ -1,7 +1,7 @@
 (function(){
 const T={
 ar:{name:"أحمد جاب الله",role:"مستشار عقاري · القاهرة الجديدة",nav1:"اراضي للبيع",nav2:"الأخبار",nav3:"بيت الوطن",nav4:"الأدوات",nav5:"عنّي",cta:"تواصل معايا",
-h_eye:"للمصريين في الخارج · المرحلة 11 والمراحل الجاية",h1:[["كل","اللي","محتاجه","في","بيت\u00a0الوطن"],["في","مكان","واحد."]],h_lead:"مرجعك في بيت الوطن من المرحلة 11 وللمراحل الجاية: الخرايط، والحجوزات، وكراسات الشروط، وحاسبة الأقساط، وقطع معروضة من أصحابها. ولو محتاج رأي قبل ما تقرر، اسألني.",
+h_eye:"للمصريين في الخارج · المرحلة 11 والمراحل الجاية",h1:[["كل","اللي","محتاجه","في","بيت\u00a0الوطن"],["في","مكان","واحد."]],h_lead:"مرجعك في بيت الوطن من المرحلة 11 وللمراحل الجاية: الخرايط، والحجوزات، وكراسات الشروط، وحاسبة الأقساط، واراضي للبيع من المالك مباشرة. ولو محتاج رأي قبل ما تقرر، اسألني.",
 s_city:"المدينة",q1:"عايز أشتري",q1s:"اراضي للبيع",q2:"عايز أبيع",q2s:"اعرض قطعتك",q3:"احسب أقساطك",q3s:"حاسبات سهلة",q4:"المرحلة 11",q4s:"الداشبورد",mb1:"اراضي للبيع",mb2:"اطلب استشارة",s_budget:"المقدم",s_go:"ابحث عن قطعة",pl_live:"المرحلة 11 · النتيجة النهائية",pl_zone:"مخطط توضيحي",lg1:"متاح",lg2:"محجوز",
 toastC:(c,b,t)=>`<b>${c}</b>: اتحجز ${b} من ${t}`,toastS:c=>`<b>${c}</b> اتحجزت بالكامل`,facts:["<b>19 مدينة</b> اتحجزت بالكامل","<b>الشروق</b> خلصت في آخر أسبوع","<b>أكتوبر الجديدة</b> كانت الأعلى حجزاً في آخر أسبوع","<b>1,022 قطعة</b> اتحجزت في آخر أسبوع"],
 marq:["أكتوبر الجديدة","حدائق العاشر","سفنكس الجديدة","السادات","الشروق","العاشر من رمضان","العبور الجديدة","أسيوط الجديدة","بدر","المنيا الجديدة"],
@@ -13,7 +13,7 @@ n2c:"المرحلة 11",n2d:"13 ديسمبر 2026",n2t:"انتهاء فتح ال
 n3c:"ملخص أسبوعي",n3d:"12 ديسمبر 2026",n3t:"الطرح عدّى 80%: 1,022 قطعة في أسبوع",n3p:"أكتوبر الجديدة في الصدارة، والشروق خلصت، و19 مدينة اتحجزت بالكامل.",
 ph_eye:"بيت الوطن",ph_title:"مرجعك في طروحات بيت الوطن",ph_sub:"أرشيف المراحل، وكراسات الشروط، والخرايط في مكان واحد.",ph1e:"أرشيف",ph1t:"المرحلة الحادية عشر",ph1p:"الداشبورد اللحظي والخرايط بالقمر الصناعي، زي ما تابعناها يوم بيوم.",ph1a:"نسبة الحجز",
 c1:"الداشبورد",c2:"الخرايط",c3:"القمر الصناعي",c4:"الأسئلة الشائعة",ph2e:"مراجع",r1:"كراسات الشروط لكل المراحل",r2:"خرايط المرحلة 11 (124 صفحة)",r3:"مقارنة المراحل: الأسعار والمقدمات",r3s:"جدول",r4:"المرحلة 12",r4s:"سجّل اهتمامك",
-t_eye:"الأدوات",t_title:"احسبها قبل ما تقرر",t1:"حاسبة الأقساط",t1p:"اعرف قسطك السنوي وإجمالي اللي هتدفعه لأي مرحلة.",t2:"حاسبة المسلسل",t2p:"دخّل رقم مسلسلك واعرف دورك هييجي إمتى.",t3:"مقارنة المدن",t3p:"قارن المدن بالمقدم والمساحات وسرعة الحجز.",
+t_eye:"الأدوات",t_title:"احسبها قبل ما تقرر",t1:"حاسبة الأقساط",t1p:"اعرف قسطك السنوي وإجمالي اللي هتدفعه لأي مرحلة.",t2:"ابحث عن قطعة بالمقدم",t2p:"اكتب المقدم اللي معاك وشوف القطع اللي لسه متاحة بيه.",t3:"مقارنة المدن",t3p:"قارن المدن بالمقدم والمساحات وسرعة الحجز.",
 a_eye:"عنّي",photo:"مكان صورتك",quote:"«الأرض استثمار لسنين قدام. ودوري إنك تختارها *صح،* وتتعاقد وإنت *مطمّن.»*",a_sig:"— أحمد جاب الله",
 v1:"اختيار القطعة",v1p:"على حسب ميزانيتك وهدفك: سكن ولا استثمار.",v2:"مراجعة الورق",v2p:"تسلسل الملكية والتنازلات قبل ما تدفع أي حاجة.",v3:"حساب الأقساط",v3p:"التكلفة الحقيقية للقطعة لحد آخر قسط.",v4:"حتى التعاقد",v4p:"متابعة كل خطوة حتى إتمام التعاقد.",
 ct_eye:"تواصل",ct_t:"اطلب استشارتك، وهتواصل معاك بنفسي",ct_p:"قولّي بتدوّر على إيه وميزانيتك في حدود كام. ولو عندك قطعة عايز تبيعها، اختار «عايز أبيع قطعتي».",
@@ -24,7 +24,7 @@ cities:["كل المدن","أكتوبر الجديدة","حدائق العاشر
 budgets:["أي مقدم","أقل من 20 ألف $","20 – 30 ألف $","30 – 40 ألف $","أكتر من 40 ألف $"],
 types:["عايز أشتري قطعة","عايز أبيع قطعتي","استشارة قبل الحجز"]},
 en:{name:"Ahmed Gaballah",role:"Real Estate Consultant · New Cairo",nav1:"Plots for Sale",nav2:"News",nav3:"Beit Al Watan",nav4:"Tools",nav5:"About",cta:"Get in touch",
-h_eye:"For Egyptians abroad · Phase 11 and the phases ahead",h1:[["Everything","Beit\u00a0Al\u00a0Watan,"],["in","one","place."]],h_lead:"Your Beit Al Watan reference, from Phase 11 to the phases ahead: maps, bookings, conditions booklets, the installments calculator and plots listed by their owners. Need advice before you decide? Ask me.",
+h_eye:"For Egyptians abroad · Phase 11 and the phases ahead",h1:[["Everything","Beit\u00a0Al\u00a0Watan,"],["in","one","place."]],h_lead:"Your Beit Al Watan reference, from Phase 11 to the phases ahead: maps, bookings, conditions booklets, the installments calculator and land for sale direct from the owner. Need advice before you decide? Ask me.",
 s_city:"City",q1:"Buy a plot",q1s:"Land for sale",q2:"Sell my plot",q2s:"List your plot",q3:"Calculators",q3s:"Installments & more",q4:"Phase 11",q4s:"Live dashboard",mb1:"Land for sale",mb2:"Get advice",s_budget:"Down payment",s_go:"Find a plot",pl_live:"Phase 11 · final result",pl_zone:"Illustrative plan",lg1:"Available",lg2:"Booked",
 toastC:(c,b,t)=>`<b>${c}</b>: ${b} of ${t} booked`,toastS:c=>`<b>${c}</b> is fully booked`,facts:["<b>19 cities</b> fully booked","<b>El Shorouk</b> sold out in the final week","<b>New October</b> led bookings in the final week","<b>1,022 plots</b> booked in the final week"],
 marq:["New October","Hadayek El Asher","New Sphinx","Sadat","El Shorouk","10th of Ramadan","New Obour","New Assiut","Badr","New Minya"],
@@ -36,7 +36,7 @@ n2c:"Phase 11",n2d:"13 Dec 2026",n2t:"All serials are open: what's next?",n2p:"E
 n3c:"Weekly recap",n3d:"12 Dec 2026",n3t:"Past 80%: 1,022 plots booked in one week",n3p:"New October leads, El Shorouk sold out, and 19 cities are now fully booked.",
 ph_eye:"Beit Al Watan",ph_title:"Your Beit Al Watan reference",ph_sub:"Phase archives, conditions booklets and maps — in one place.",ph1e:"Archive",ph1t:"Phase Eleven",ph1p:"The live dashboard and satellite maps, exactly as we tracked them day by day.",ph1a:"Booked",
 c1:"Dashboard",c2:"Maps",c3:"Satellite",c4:"FAQ",ph2e:"References",r1:"Conditions booklets, all phases",r2:"Phase 11 maps (124 pages)",r3:"Phase comparison: prices & down payments",r3s:"Table",r4:"Phase 12",r4s:"Register interest",
-t_eye:"Tools",t_title:"Run the numbers first",t1:"Installments calculator",t1p:"See your yearly installment and total cost for any phase.",t2:"Serial calculator",t2p:"Enter your serial number and see when your turn comes.",t3:"City comparison",t3p:"Compare cities by down payment, plot sizes and booking pace.",
+t_eye:"Tools",t_title:"Run the numbers first",t1:"Installments calculator",t1p:"See your yearly installment and total cost for any phase.",t2:"Find a plot by down payment",t2p:"Enter your down payment and see the plots still available for it.",t3:"City comparison",t3p:"Compare cities by down payment, plot sizes and booking pace.",
 a_eye:"About",photo:"Your photo here",quote:"“Land is an investment for years ahead. My role is to help you choose it *right* and sign with *confidence.”*",a_sig:"— Ahmed Gaballah",
 v1:"Choosing the plot",v1p:"Matched to your budget and goal: living or investment.",v2:"Paperwork review",v2p:"Ownership chain and assignments checked before you pay.",v3:"Installment planning",v3p:"The true cost of the plot, down to the last payment.",v4:"Through to contract",v4p:"Every step followed until you sign.",
 ct_eye:"Contact",ct_t:"Request a consultation",ct_p:"Tell me what you're looking for and your budget — I'll get back to you personally. Selling a plot? Choose “I want to sell my plot”.",
@@ -103,8 +103,9 @@ function renderHome(){
 }
 function renderLots(){
   if(!LOTS.length)return;
-  const x=LOTS[0];if(x){const en=AG.lang==='en';$('#hmLot').hidden=false;$('#hmLot').href=x.code?'plot.html?c='+encodeURIComponent(x.code):'plots.html';$('#hmLotT').textContent=(en&&x.city_en?x.city_en:x.city)+' · '+AG.fmt(x.area)+(en?' m²':' م²');$('#hmLotS').textContent=(en?'Down payment ':'المقدم ')+'$'+AG.fmt(x.down)+(en?' · Get the price →':' · اعرف السعر ←')}
-  $('#plotGrid').innerHTML=LOTS.slice(0,6).map((x,i)=>AG.lotCard(x,i)).join('');
+  const x=LOTS.find(AG.isPremium)||LOTS[0];if(x){const en=AG.lang==='en';$('#hmLot').hidden=false;$('#hmLot').href=x.code?'plot.html?c='+encodeURIComponent(x.code):'plots.html';$('#hmLotT').textContent=(en&&x.city_en?x.city_en:x.city)+' · '+AG.fmt(x.area)+(en?' m²':' م²');$('#hmLotS').textContent=(en?'Down payment ':'المقدم ')+'$'+AG.fmt(x.down)+(en?' · Get the price →':' · اعرف السعر ←')}
+  const SH=LOTS.map((x,i)=>[x,i]).sort((a,b)=>(AG.isPremium(b[0])-AG.isPremium(a[0]))||(a[1]-b[1])).slice(0,6);
+  $('#plotGrid').innerHTML=SH.map(([x,i])=>AG.lotCard(x,i)).join('');
   $('#sampleNote').hidden=!SAMPLE;AG.tilt();AG.observe();emapMark();
 }
 function quote(){

@@ -1,4 +1,5 @@
 /* ahmedgaballah.net — shared site script */
+function phL(p){return document.documentElement.lang==='en'?String(p).replace('المرحلة','Phase').replace(/من\s*/,'').trim():p}
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,29 +89,43 @@ function lots(){
 }
 const feats=x=>String(x.features||'').split(/\s+/).filter(Boolean).map(f=>f.replace(/_/g,' '));
 const FEAT_EN={'ناصية':'Corner','على حديقة':'Garden view','على شارع رئيسي':'Main street','واجهة بحري':'North-facing','واجهة قبلي':'South-facing','واجهة شرقي':'East-facing','على فاصل':'On a green divider','على ميدان':'On a square','إطلالة':'Open view'};
+const FT_ORDER=['ناصية','على حديقة','واجهة بحري','على ميدان','على فاصل','إطلالة','على شارع رئيسي','واجهة شرقي','واجهة قبلي'];
+const FT_KEY={'ناصية':'corner','على حديقة':'garden','واجهة بحري':'north','على ميدان':'square','على فاصل':'divider','إطلالة':'view','على شارع رئيسي':'street','واجهة شرقي':'sun','واجهة قبلي':'sun'};
+const FT_ICO={corner:'<path d="M5 19V5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="5" r="2.2"/>',
+ garden:'<path d="M12 21v-7M12 14c-4 0-7-3-7-8 4 0 7 3 7 8zm0 0c0-5 3-8 7-8 0 5-3 8-7 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ north:'<path d="M12 3l5 16-5-4-5 4z" fill="currentColor"/>',
+ square:'<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.5"/>',
+ divider:'<path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M7 12h10" stroke="currentColor" stroke-width="2.2" stroke-dasharray="2 3"/>',
+ view:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3"/>',
+ street:'<path d="M8 3L6 21M16 3l2 18M12 4v3m0 4v3m0 4v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
+const PREMIUM=new Set(['ناصية','على حديقة','واجهة بحري','على ميدان']);
+const sortF=f=>[...f].sort((a,b)=>(FT_ORDER.indexOf(a)+99)%(99+FT_ORDER.length)-(FT_ORDER.indexOf(b)+99)%(99+FT_ORDER.length));
+const isPremium=x=>feats(x).filter(t=>PREMIUM.has(t)).length>=2;  // badge only for 2+ prime features, so it stays special
+function featHTML(f,E){return sortF(f).map(t=>{const k=FT_KEY[t]||'';return `<span class="ft${PREMIUM.has(t)?' top':''}">${k?`<svg viewBox="0 0 24 24" aria-hidden="true">${FT_ICO[k]}</svg>`:''}${esc(E?(FEAT_EN[t]||t):t)}</span>`}).join('')}
 function mapUrl(l){return !l?'':l.map_area?`maps.html?city=${encodeURIComponent(l.city)}&area=${encodeURIComponent(l.map_area)}`:l.map_group?`maps.html?city=${encodeURIComponent(l.city)}&group=${encodeURIComponent(l.map_group)}`:''}
 document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('.lr-map');if(!m)return;e.preventDefault();e.stopPropagation();location.href=m.dataset.href});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const m=e.target.closest&&e.target.closest('.lr-map');if(m){e.preventDefault();location.href=m.dataset.href}});
 function foldGroups(root){if(!root||innerWidth>640)return;const g=root.querySelectorAll('.lgroup');if(g.length<2)return;g.forEach((x,k)=>x.classList.toggle('closed',k>0))}
 document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.lgroup .lg-h');if(!h||innerWidth>640||e.target.closest('a'))return;h.parentNode.classList.toggle('closed')});
 function lotRow(l,i,o){
-  const E=lang==='en',f=feats(l).map(t=>E?(FEAT_EN[t]||t):t),z=E&&l.zone_en?l.zone_en:(l.zone||'');
-  return `<a class="lrow${o&&o.zone?' wz':''}" href="plot.html?c=${encodeURIComponent(l.code||'')}" data-i="${i}">
+  const E=lang==='en',f=feats(l),pr=f.filter(t=>PREMIUM.has(t)).length>=2,z=E&&l.zone_en?l.zone_en:(l.zone||'');
+  return `<a class="lrow${o&&o.zone?' wz':''}${pr?' prem':''}" href="plot.html?c=${encodeURIComponent(l.code||'')}" data-i="${i}">
     ${o&&o.zone?`<div class="lr-z">${esc(z)}</div>`:''}
     <div class="lr-k"><small>${E?'Area':'المساحة'}</small><b><bdi>${fmt(l.area)}</bdi> <span class="u">${E?'m²':'م²'}</span></b></div>
     <div class="lr-k"><small>${E?'Down payment paid':'المقدم المدفوع'}</small><b><bdi>$${fmt(l.down)}</bdi></b></div>
-    <div class="lr-tags">${f.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-    <div class="lr-meta">${l.phase?`<span class="pc-ph${/11/.test(l.phase)?' p11':''}">${esc(l.phase)}</span>`:''}<span class="code">${esc(l.code||'')}</span>${mapUrl(l)?`<span class="lr-map" role="link" tabindex="0" data-href="${mapUrl(l)}">${E?'Zone map':'خريطة المنطقة'}</span>`:''}</div>
+    <div class="lr-tags">${featHTML(f,E)}</div>
+    <div class="lr-meta">${l.phase?`<span class="pc-ph${/11/.test(l.phase)?' p11':''}">${esc(phL(l.phase))}</span>`:''}<span class="code">${esc(l.code||'')}</span>${mapUrl(l)?`<span class="lr-map" role="link" tabindex="0" data-href="${mapUrl(l)}">${E?'Zone map':'خريطة المنطقة'}</span>`:''}</div>
     <span class="lr-go">${E?'Details & price':'التفاصيل والسعر'} <span class="arr">${E?'→':'←'}</span></span></a>`;
 }
 function lotCard(x,i,ask){
   const en=lang==='en',city=en&&x.city_en?x.city_en:x.city,zone=en&&x.zone_en?x.zone_en:(x.zone||'');
-  const f=feats(x).map(t=>en?(FEAT_EN[t]||t):t);
-  return `<article class="plot pc rv" style="--dl:${(i%3)*.07}s" data-i="${i}" tabindex="0">
-    <div class="pc-top">${x.phase?`<span class="pc-ph">${esc(x.phase)}</span>`:'<span></span>'}<span class="code">${esc(x.code||'')}</span></div>
+  const f=feats(x),pr=f.filter(t=>PREMIUM.has(t)).length>=2;
+  return `<article class="plot pc rv${pr?' prem':''}" style="--dl:${(i%3)*.07}s" data-i="${i}" tabindex="0">
+    <div class="pc-top"><span class="pc-l">${x.phase?`<span class="pc-ph">${esc(phL(x.phase))}</span>`:''}${pr?`<span class="pc-star">★ ${en?'Prime plot':'قطعة مميزة'}</span>`:''}</span><span class="code">${esc(x.code||'')}</span></div>
     <h3 class="d">${esc(city)}</h3><div class="zone">${esc(zone)}</div>
     <div class="pc-facts"><div><small>${en?'Area':'المساحة'}</small><b><bdi>${fmt(x.area)}</bdi> <span class="u">${en?'m²':'م²'}</span></b></div><div><small>${en?'Down payment paid':'المقدم المدفوع'}</small><b><bdi>$${fmt(x.down)}</bdi></b></div></div>
-    ${f.length?`<div class="pc-tags">${f.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
+    ${f.length?`<div class="pc-tags">${featHTML(f,en)}</div>`:''}
     ${x.desc?`<p class="desc">${esc(x.desc)}</p>`:''}
     <div class="pc-foot"><span class="pc-price">${en?'Price on request':'السعر عند التواصل'}</span><button type="button" class="btn btn-gold ask-btn">${en?'Get the price':'اعرف السعر'}</button></div>
   </article>`;
@@ -223,7 +238,7 @@ function boot(){
   document.body.appendChild(ask);applyLang();
   if(!document.body.dataset.home)requestAnimationFrame(()=>document.body.classList.add('go'));
 }
-window.AG={$,$$,esc,fmt,enNum,t,lots,stats,lotCard,lotRow,mapUrl,foldGroups,feats,FEAT_EN,tilt,observe,bindForm,get lang(){return lang},addDict(d){Object.assign(DICT.ar,d.ar||{});Object.assign(DICT.en,d.en||{})},applyLang,RM};
+window.AG={$,$$,esc,fmt,enNum,t,lots,stats,lotCard,lotRow,mapUrl,foldGroups,feats,FEAT_EN,featHTML,isPremium,tilt,observe,bindForm,get lang(){return lang},addDict(d){Object.assign(DICT.ar,d.ar||{});Object.assign(DICT.en,d.en||{})},applyLang,RM};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 (function(){function c(){var a=document.querySelector('.p11nav a.on');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){var n=a.parentNode;n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',c);else c()})();
