@@ -471,7 +471,7 @@
     if (it.geo) { ncEl.hidden = false; ncEl.firstChild.style.transform = "rotate(" + (-it.geo.r) + "deg)"; } else ncEl.hidden = true;
     if (it.loc) { locA.hidden = false; locA.href = "https://www.google.com/maps?q=" + it.loc[0] + "," + it.loc[1]; } else locA.hidden = true;
     dlA.href = it.file; dlA.setAttribute("download", (it.city + " - " + it.area).replace(/[\\/:*?"<>|]/g, "") + ".webp");
-    waA.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("مساء الخير، عايز أستفسر عن قطع " + it.area + " في " + it.city + " (المرحلة 11)");
+    waA.hidden = true; waA.href = "#" || "https://wa.me/" + WA + "?text=" + encodeURIComponent("مساء الخير، عايز أستفسر عن قطع " + it.area + " في " + it.city + " (المرحلة 11)");
     loadEl.style.display = "block"; hintEl.style.opacity = 1;
     setTimeout(function () { hintEl.style.opacity = 0; }, 2500);
     // low-res thumb first so something shows instantly, then the sharp file

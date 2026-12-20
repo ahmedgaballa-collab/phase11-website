@@ -1,0 +1,28 @@
+/* bridge.css — gives the existing Phase 11 pages (search, dashboard, maps, sat, faq) the new look without touching their logic */
+html[data-theme="dark"],html:not([data-theme]){--bg:#080b12!important;--surface:#111725!important;--surface-2:#0d121c!important;--ink:#efe9dd!important;--ink-2:#aeb5c2!important;--ink-3:#7c8496!important;--line:rgba(255,255,255,.09)!important;--track:#1a2131!important;--gold:#c9a45c!important;--gold-ink:#e2c787!important;--gold-soft:rgba(201,164,92,.14)!important;--booked:#c9a45c!important;--shadow:0 20px 50px -26px rgba(0,0,0,.7)!important}
+html[data-theme="light"]{--bg:#f6f2ea!important;--surface:#fffdf9!important;--surface-2:#faf6ee!important;--ink:#15192a!important;--ink-2:#5a6172!important;--ink-3:#8b909b!important;--line:rgba(25,25,40,.1)!important;--track:#ece6da!important;--gold:#b8903f!important;--gold-ink:#946f2b!important;--gold-soft:#f3ead6!important;--booked:#15192a!important;--shadow:0 18px 40px -28px rgba(40,35,20,.35)!important}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif!important;background:var(--bg)!important;padding-top:78px}
+h1,h2,h3,.card h2,.hero h1{font-family:'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif!important;letter-spacing:0!important}
+.kpi b,.big,.num,b[data-n],.stat b{font-family:'Manrope','IBM Plex Sans Arabic',sans-serif}
+.topbar,body>footer,.ag-rights{display:none!important}
+.card,.box>.card{border-radius:20px!important}
+button.send,.btn-primary{background:linear-gradient(135deg,#ecd49a,#c9a45c 55%,#a8823d)!important;color:#16120a!important}
+/* new header */
+#agb-h{position:fixed;top:0;inset-inline:0;z-index:80;height:78px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+#agb-h .w{max-width:1220px;margin:0 auto;padding:0 28px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+#agb-h .b{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+#agb-h .b i{width:1px;height:30px;background:linear-gradient(180deg,transparent,var(--gold),transparent)}
+#agb-h .b img{width:50px;height:auto}
+#agb-h .b strong{font-family:'Noto Kufi Arabic',sans-serif;font-size:17px;font-weight:800}
+#agb-h nav{display:flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:99px;font-size:14px}
+#agb-h nav a{padding:6px 12px;border-radius:99px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+#agb-h nav a:hover,#agb-h nav a.on{background:var(--gold-soft);color:var(--ink)}
+#agb-h .t{display:flex;gap:8px}
+#agb-h button{display:grid;place-items:center;height:40px;min-width:40px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer;font-size:16px}
+#agb-h .m{display:none}
+#agb-d{display:none;position:fixed;top:78px;inset-inline:0;z-index:79;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 16px 14px}
+#agb-d.open{display:flex;flex-direction:column}
+#agb-d a{padding:12px 6px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+#agb-f{margin-top:60px;border-top:1px solid var(--line);padding:30px 16px 90px;text-align:center;color:var(--ink-3);font-size:13px}
+#agb-f a{color:var(--gold-ink)}
+@media (max-width:1000px){#agb-h nav{display:none}#agb-h .m{display:grid}#agb-h .w{padding:0 16px}}

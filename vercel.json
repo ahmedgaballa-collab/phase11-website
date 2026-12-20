@@ -13,10 +13,6 @@
       "destination": "/maps.html"
     },
     {
-      "source": "/about",
-      "destination": "/about.html"
-    },
-    {
       "source": "/sat",
       "destination": "/sat.html"
     },
@@ -60,5 +56,6 @@
       "destination": "https://drive.google.com/drive/folders/1YXHYH7l9Y3hOJUxQE_lUrS1dIEpOobB3?usp=sharing",
       "permanent": false
     }
-  ]
+  ],
+  "cleanUrls": true
 }
