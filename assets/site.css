@@ -533,7 +533,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:28px}
 
 .cwrap{padding-top:100px}
 section.s:not(.s-alt)+.cwrap{padding-top:0}
-@media (max-width:1000px){.calc>.panel:last-child{order:-1}}
+/* 21 Dec 2026: on mobile the inputs come first, results below (Ahmed) */
 .plans{display:grid;gap:8px}
 .plan{display:block;text-align:start;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:transparent;cursor:pointer;transition:.25s}
 .plan b{display:block;font-size:15px}.plan small{display:block;font-size:12.5px;color:var(--faint);margin-top:2px;line-height:1.5}
@@ -1310,3 +1310,7 @@ form.done .done-box{display:flex;flex-direction:column;align-items:center;text-a
 .fchip.fprime{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold-ink);font-weight:600}
 .fchip.fprime.on{background:linear-gradient(135deg,#f0d796,var(--gold));color:#14110b;border-color:transparent}
 #pPhase .pc-star{margin-inline-start:8px;vertical-align:middle}
+.calc-sticky{position:fixed;inset-inline:12px;bottom:142px;z-index:60;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);box-shadow:0 14px 34px -12px rgba(0,0,0,.45);color:var(--text);text-decoration:none;font-size:14px}
+.calc-sticky b{color:var(--gold-ink);font-size:17px}
+.calc-sticky .cs-go{margin-inline-start:auto;color:var(--gold-ink);font-size:13px;font-weight:600}
+.calc-sticky[hidden]{display:none}
