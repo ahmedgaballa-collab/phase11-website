@@ -593,7 +593,8 @@ section.s:not(.s-alt)+.cwrap{padding-top:0}
 details.cl{margin-top:4px}details.cl summary{cursor:pointer;font-size:14px;color:var(--gold-ink)}
 #sheet{display:none}
 @media print{
-  @page{size:A4;margin:12mm}
+  @page{size:A4;margin:0}  /* margin 0 = browser drops its own date/title/URL header & footer (21 Dec 2026) */
+  #sheet{padding:12mm 13mm!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   html,body{background:#fff!important;color:#111!important}
   body::after,#glow,#prog,#loader{display:none!important}
   body>*:not(#sheet){display:none!important}
