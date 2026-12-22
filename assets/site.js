@@ -242,3 +242,91 @@ window.AG={$,$$,esc,fmt,enNum,t,lots,stats,lotCard,lotRow,mapUrl,foldGroups,feat
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 (function(){function c(){var a=document.querySelector('.p11nav a.on');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){var n=a.parentNode;n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',c);else c()})();
+/* ---- app: install + notifications (22 Dec 2026) ---- */
+(function(){
+const API='https://data.ahmedgaballah.net/';
+const ST={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const E=()=>document.documentElement.lang==='en',T=(a,e)=>E()?e:a;
+const swOK='serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&/ahmedgaballah|vercel\.app|localhost/.test(location.hostname);
+const pushOK=swOK&&'PushManager' in window&&'Notification' in window;
+let deferred=null;
+if(swOK)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+if(standalone())ST.set('ag-app','installed');
+
+/* install */
+function helpIOS(){
+  let d=document.getElementById('appHelp');
+  if(!d){d=document.createElement('dialog');d.id='appHelp';d.className='ask app-help';document.body.appendChild(d)}
+  d.innerHTML=`<div class="dlg-h"><div><h3 class="d">${T('ثبّت الأبليكيشن على الآيفون','Install the app on iPhone')}</h3><p>${T('3 خطوات من Safari:','Three steps in Safari:')}</p></div><button class="x" type="button" aria-label="close">×</button></div>
+  <ol class="app-steps"><li>${T('اضغط زرار المشاركة <b>⬆︎</b> تحت في Safari','Tap the Share button <b>⬆︎</b> in Safari')}</li><li>${T('اختار <b>«إضافة إلى الشاشة الرئيسية»</b> (Add to Home Screen)','Choose <b>Add to Home Screen</b>')}</li><li>${T('اضغط <b>«إضافة»</b>، وافتح الأبليكيشن من على الشاشة','Tap <b>Add</b>, then open the app from your home screen')}</li></ol>
+  <p class="app-note">${T('بعد ما تفتحه من الأيقونة، تقدر تفعّل التنبيهات.','Once opened from the icon, you can turn on notifications.')}</p>`;
+  d.querySelector('.x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  try{d.showModal()}catch(e){d.setAttribute('open','')}
+}
+function install(){if(deferred){deferred.prompt();deferred.userChoice.then(c=>{if(c&&c.outcome==='accepted')ST.set('ag-app','installed')}).finally(()=>{deferred=null;hideBar();paintFoot()})}else if(ios)helpIOS();else alert(T('من قايمة المتصفح اختار «تثبيت التطبيق» أو «إضافة للشاشة الرئيسية».','Use your browser menu: “Install app” or “Add to Home screen”.'))}
+function canInstall(){return !standalone()&&(deferred||ios)}
+function hideBar(){const b=document.getElementById('appBar');if(b)b.remove()}
+function showBar(){
+  if(!canInstall()||innerWidth>820||document.getElementById('appBar'))return;
+  if(Date.now()-(+ST.get('ag-app-x')||0)<7*864e5)return;
+  const b=document.createElement('div');b.id='appBar';b.className='app-bar';
+  b.innerHTML=`<img src="/icon-192.png" alt="" width="44" height="44"><div class="ab-t"><b>${T('أبليكيشن AG بيت الوطن','AG Beit Al Watan app')}</b><small>${T('الخرايط والحجوزات على شاشة موبايلك','Maps and bookings on your home screen')}</small></div><button type="button" class="btn btn-gold" data-a="i">${T('تثبيت','Install')}</button><button type="button" class="ab-x" data-a="x" aria-label="close">×</button>`;
+  b.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='x'){ST.set('ag-app-x',Date.now());hideBar()}else install()});
+  document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('on'));
+}
+function paintFoot(){
+  const s=document.querySelector('footer .soc');if(!s)return;let a=s.querySelector('.sl-app');
+  if(!canInstall()){if(a)a.remove();return}
+  if(!a){a=document.createElement('a');a.href='#';a.className='sl sl-app';a.onclick=e=>{e.preventDefault();install()};s.appendChild(a)}
+  a.innerHTML=`<i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v7m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>${T('أبليكيشن AG بيت الوطن','AG Beit Al Watan app')}</b><small>${T('ثبّته على موبايلك','Install it on your phone')}</small></span>`;
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;paintFoot();if((+ST.get('ag-visits')||0)>=1)showBar()});
+addEventListener('appinstalled',()=>{ST.set('ag-app','installed');deferred=null;hideBar();paintFoot()});
+
+/* notifications */
+const b64=u=>{const s=atob((u+'='.repeat((4-u.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+async function subscribe(topics){
+  if(await Notification.requestPermission()!=='granted')throw new Error('denied');
+  const reg=await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub){const key=(await (await fetch(API+'push-key')).text()).trim();sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)})}
+  const j=sub.toJSON();
+  const r=await fetch(API+'rest/v1/rpc/push_subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_topics:topics,p_lang:E()?'en':'ar'})});
+  const d=await r.json().catch(()=>({}));if(!r.ok||d.ok===false)throw new Error('server');
+  ST.set('ag-push',topics.join(','));
+}
+async function unsubscribe(){
+  const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
+  if(sub){fetch(API+'rest/v1/rpc/push_unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}
+  ST.set('ag-push','');
+}
+const BELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 1 1 12 0c0 4 1.5 6 2 7H4c.5-1 2-3 2-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function paintCard(c){
+  const tp=(c.dataset.push||'news').split(','),plotsFirst=tp[0]==='plots';
+  const on=(ST.get('ag-push')||'')&&pushOK&&Notification.permission==='granted';
+  const head=`<div class="pc-ic">${BELL}</div><div class="pc-tx"><h3>${T('اعرف أول بأول','Be the first to know')}</h3><p>${plotsFirst?T('تنبيه على موبايلك أول ما قطعة جديدة تنزل للبيع، أو المرحلة 12 تتعلن.','A notification on your phone when a new plot is listed or Phase 12 is announced.'):T('تنبيه على موبايلك أول ما المرحلة 12 تتعلن، أو يطلع قرار جديد يخص رصيدك.','A notification on your phone the moment Phase 12 is announced or a new decision affects your balance.')}</p></div>`;
+  let act='';
+  if(ios&&!standalone()){act=`<button type="button" class="btn btn-gold" data-p="ios">${T('ثبّت الأبليكيشن الأول','Install the app first')}</button><small class="pc-n">${T('على الآيفون التنبيهات بتشتغل من الأبليكيشن بس.','On iPhone, notifications work from the installed app.')}</small>`}
+  else if(!pushOK){c.hidden=true;return}
+  else if(Notification.permission==='denied'){act=`<small class="pc-n">${T('التنبيهات مقفولة من إعدادات المتصفح. افتحها من إعدادات الموقع وارجع هنا.','Notifications are blocked in your browser settings. Allow them for this site, then come back.')}</small>`}
+  else if(on){act=`<span class="pc-on">✓ ${T('التنبيهات شغالة','Notifications are on')}</span><button type="button" class="pc-off" data-p="off">${T('إيقاف','Turn off')}</button>`}
+  else{act=`<div class="pc-tp"><label><input type="checkbox" value="news" ${tp.includes('news')?'checked':''}> ${T('أخبار وطروحات','News and offerings')}</label><label><input type="checkbox" value="plots" ${tp.includes('plots')?'checked':''}> ${T('قطع جديدة للبيع','New plots for sale')}</label></div><button type="button" class="btn btn-gold" data-p="on">${T('فعّل التنبيهات','Turn on notifications')}</button>`}
+  c.innerHTML=head+`<div class="pc-act">${act}<span class="pc-msg" role="status"></span></div>`;c.hidden=false;c.classList.add('shown');
+}
+function paintAll(){document.querySelectorAll('[data-push]').forEach(paintCard)}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-p]');if(!b||!b.closest('[data-push]'))return;const c=b.closest('[data-push]'),m=c.querySelector('.pc-msg');
+  if(b.dataset.p==='ios'){helpIOS();return}
+  b.disabled=true;
+  try{
+    if(b.dataset.p==='off'){await unsubscribe()}
+    else{const tp=[...c.querySelectorAll('.pc-tp input:checked')].map(i=>i.value);await subscribe(tp.length?tp:['news'])}
+    paintAll();
+  }catch(err){b.disabled=false;m.textContent=err.message==='denied'?T('لازم توافق على التنبيهات من الرسالة اللي ظهرت.','Please allow notifications in the prompt.'):T('حصلت مشكلة، جرّب تاني بعد شوية.','Something went wrong, please try again.')}
+});
+function boot(){ST.set('ag-visits',(+ST.get('ag-visits')||0)+1);paintAll();paintFoot();if(ios&&!standalone()&&(+ST.get('ag-visits')||0)>=2)setTimeout(showBar,2500)}
+document.addEventListener('ag:lang',()=>{paintAll();paintFoot();const b=document.getElementById('appBar');if(b){b.remove();showBar()}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
