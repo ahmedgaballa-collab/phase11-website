@@ -1,5 +1,5 @@
 /* ahmedgaballah.net — app service worker: fast repeat visits, offline fallback, notifications */
-const V = 'ag-v1';
+const V = 'ag-v2';
 const OFFLINE = '/offline.html';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll([OFFLINE, '/icon-192.png'])).then(() => self.skipWaiting()));
@@ -32,7 +32,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
   e.waitUntil(self.registration.showNotification(d.title || 'AG بيت الوطن', {
-    body: d.body || '', icon: '/icon-192.png', badge: '/icon-192.png', dir: 'rtl', lang: 'ar',
+    body: d.body || '', icon: '/icon-192.png', badge: '/badge-96.png', dir: 'rtl', lang: 'ar',
     data: { url: d.url || '/' }, tag: d.tag || undefined
   }));
 });
