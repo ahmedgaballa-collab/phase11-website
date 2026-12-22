@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('ag-theme');if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('ag-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}if(localStorage.getItem('ag-seen'))document.documentElement.classList.add('seen');}catch(e){}})();</script>
-<link rel="stylesheet" href="assets/site.css?v=1797972087">
+<link rel="stylesheet" href="assets/site.css?v=1797975909">
 <style>.lg{--surface:var(--card);--surface-2:var(--card-2);--ink:var(--text);--ink-2:var(--muted);--ink-3:var(--faint);--track:color-mix(in srgb,var(--text) 7%,transparent);--booked:var(--gold-ink);--good:#2f9e67;--good-soft:rgba(47,158,103,.13);--bad:#c0504d;--bad-soft:rgba(192,80,77,.13);--radius:18px;--bg-panel:var(--card);--bg-elevated:var(--card-2);--bg-field:var(--bg-2);--line-soft:color-mix(in srgb,var(--gold) 14%,transparent);--paper:var(--text);--paper-dim:var(--muted);--paper-faint:var(--faint);--gold-light:var(--gold-ink);--gold-deep:var(--gold-3);--sage:#2f9e67;--sage-dim:rgba(47,158,103,.3);--heart:#c77dd1;--maxw:var(--max);font-family:var(--f-ar);color:var(--text)}.lg .chips,.lg .chips::before,.lg .chips::after,.lg .note,.lg .note::before,.lg .note::after,.lg .plot,.lg .plot::before,.lg .plot::after,.lg .plots,.lg .plots::before,.lg .plots::after,.lg .stats,.lg .stats::before,.lg .stats::after,.lg .search,.lg .search::before,.lg .search::after,.lg .chip,.lg .chip::before,.lg .chip::after,.lg .empty,.lg .empty::before,.lg .empty::after,.lg .zone,.lg .zone::before,.lg .zone::after,.lg .zones,.lg .zones::before,.lg .zones::after,.lg .hero,.lg .hero::before,.lg .hero::after,.lg .tag,.lg .tag::before,.lg .tag::after,.lg .pct,.lg .pct::before,.lg .pct::after,.lg .more,.lg .more::before,.lg .more::after,.lg .filters,.lg .filters::before,.lg .filters::after,.lg .side,.lg .side::before,.lg .side::after,.lg .seg,.lg .seg::before,.lg .seg::after,.lg .card,.lg .card::before,.lg .card::after,.lg .grid,.lg .grid::before,.lg .grid::after,.lg .legend,.lg .legend::before,.lg .legend::after,.lg .list,.lg .list::before,.lg .list::after,.lg .city,.lg .city::before,.lg .city::after,.lg .badge,.lg .badge::before,.lg .badge::after,.lg .back,.lg .back::before,.lg .back::after,.lg .row,.lg .row::before,.lg .row::after,.lg .kv,.lg .kv::before,.lg .kv::after,.lg .budget,.lg .budget::before,.lg .budget::after,.lg .q,.lg .q::before,.lg .q::after,.lg .z,.lg .z::before,.lg .z::after,.lg .n,.lg .n::before,.lg .n::after,.lg .live,.lg .live::before,.lg .live::after,.lg .dot,.lg .dot::before,.lg .dot::after{all:revert}.lg *{box-sizing:border-box}
 .lg{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;font-size:15px;line-height:1.55;
   -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
@@ -128,12 +128,14 @@
 [data-theme="dark"] .lg .thumb{filter:brightness(.82) saturate(.9)}
 .lg .ccity .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--card),transparent 60%)}
 .lg .ccity .c-body{margin-top:-18px}
+.lg .ccity .badge{top:auto;bottom:calc(100% + 6px);inset-inline-end:10px;z-index:2;white-space:nowrap;box-shadow:0 4px 14px -6px rgba(0,0,0,.5)}
+.lg .ccity .badge.hot{background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--gold-ink);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .lg .c-go{margin-top:10px;font-size:13px;font-weight:700;color:var(--gold-ink)}
 .lg .badge.hot{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold-ink)}
 .lg .badge.done{background:var(--ink,#151a28);color:#f2dca4}
 [data-theme="dark"] .lg .badge.done{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold-2,#e2c27a)}
 .lg .thumb{background-color:var(--card-2)}
-@media (max-width:640px){.lg .stats{grid-template-columns:repeat(3,1fr)!important;gap:8px}.lg .stats>div{padding:10px 12px}.lg .stats b{font-size:20px}.lg #zones{grid-template-columns:1fr 1fr!important;gap:10px}.lg #zones .c-body{padding:10px 12px}.lg #zones h3{font-size:14.5px!important}.lg #zones .kv{flex-direction:column;align-items:flex-start;gap:2px;font-size:12.5px}.lg #cities{grid-template-columns:1fr 1fr!important;gap:10px}.lg .ccity .c-body{padding:10px 12px 12px}.lg .ccity h3{font-size:16px}.lg .ccity .kv{font-size:12.5px;margin-top:4px}.lg .ccity .kv b{font-size:15px}.lg .ccity .c-go{font-size:12px}.lg .ccity .badge{top:8px;inset-inline-end:8px;font-size:11px;padding:2px 8px}}
+@media (max-width:640px){.lg .stats{grid-template-columns:repeat(3,1fr)!important;gap:8px}.lg .stats>div{padding:10px 12px}.lg .stats b{font-size:20px}.lg #zones{grid-template-columns:1fr 1fr!important;gap:10px}.lg #zones .c-body{padding:10px 12px}.lg #zones h3{font-size:14.5px!important}.lg #zones .kv{flex-direction:column;align-items:flex-start;gap:2px;font-size:12.5px}.lg #cities{grid-template-columns:1fr 1fr!important;gap:10px}.lg .ccity .c-body{padding:10px 12px 12px}.lg .ccity h3{font-size:16px}.lg .ccity .kv{font-size:12.5px;margin-top:4px}.lg .ccity .kv b{font-size:15px}.lg .ccity .c-go{font-size:12px}.lg .ccity .badge{inset-inline-end:8px;font-size:11px;padding:2px 8px}}
 .lg.mp{padding:0}
 .lg .budget{background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:20px;box-shadow:none}
 .lg .search input{background:transparent!important;border:0!important}
@@ -251,7 +253,7 @@
     <div class="legal"><span data-i18n="legal">الموقع مستقل وغير تابع لهيئة المجتمعات العمرانية الجديدة.</span><span><a href="privacy.html" data-en="Privacy policy">سياسة الخصوصية</a> · © 2026 Ahmed Gaballah</span></div>
   </div>
 </footer>
-<script src="assets/site.js?v=1797972087"></script>
+<script src="assets/site.js?v=1797975909"></script>
 <script src="mapviewer.js?v=21"></script><script>
 (function(){var t="light";try{t=localStorage.getItem("ag-theme")==="dark"?"dark":"light";}catch(e){}
 document.documentElement.setAttribute("data-theme",t);})();

@@ -287,20 +287,36 @@ addEventListener('appinstalled',()=>{ST.set('ag-app','installed');deferred=null;
 
 /* notifications */
 const b64=u=>{const s=atob((u+'='.repeat((4-u.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0))};
-async function subscribe(topics){
-  if(await Notification.requestPermission()!=='granted')throw new Error('denied');
-  const reg=await navigator.serviceWorker.ready;
+const RPC=(fn,body)=>fetch(API+'rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+async function getSub(reg){
   let sub=await reg.pushManager.getSubscription();
   if(!sub){const key=(await (await fetch(API+'push-key')).text()).trim();sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)})}
-  const j=sub.toJSON();
-  const r=await fetch(API+'rest/v1/rpc/push_subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_topics:topics,p_lang:E()?'en':'ar'})});
+  return sub;
+}
+async function save(sub,topics){
+  const j=sub.toJSON(),old=ST.get('ag-push-ep');
+  const r=await RPC('push_subscribe',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_topics:topics,p_lang:E()?'en':'ar'});
   const d=await r.json().catch(()=>({}));if(!r.ok||d.ok===false)throw new Error('server');
-  ST.set('ag-push',topics.join(','));
+  if(old&&old!==j.endpoint)RPC('push_unsubscribe',{p_endpoint:old}).catch(()=>{});
+  ST.set('ag-push',topics.join(','));ST.set('ag-push-ep',j.endpoint);ST.set('ag-push-t',String(Date.now()));
+}
+async function subscribe(topics){
+  if(await Notification.requestPermission()!=='granted')throw new Error('denied');
+  await save(await getSub(await navigator.serviceWorker.ready),topics);
+}
+/* keep the server in step: the browser can renew a subscription silently (e.g. after an app update) */
+async function resync(){
+  const tp=ST.get('ag-push');if(!tp||!pushOK||Notification.permission!=='granted')return;
+  try{
+    const reg=await navigator.serviceWorker.ready,sub=await getSub(reg);
+    const stale=Date.now()-(+ST.get('ag-push-t')||0)>3*864e5;
+    if(sub.endpoint!==ST.get('ag-push-ep')||stale)await save(sub,tp.split(','));
+  }catch(_){}
 }
 async function unsubscribe(){
   const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
-  if(sub){fetch(API+'rest/v1/rpc/push_unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}
-  ST.set('ag-push','');
+  if(sub){RPC('push_unsubscribe',{p_endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}
+  ST.set('ag-push','');ST.set('ag-push-ep','');
 }
 const BELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 1 1 12 0c0 4 1.5 6 2 7H4c.5-1 2-3 2-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function paintCard(c){
@@ -326,7 +342,7 @@ document.addEventListener('click',async e=>{
     paintAll();
   }catch(err){b.disabled=false;m.textContent=err.message==='denied'?T('لازم توافق على التنبيهات من الرسالة اللي ظهرت.','Please allow notifications in the prompt.'):T('حصلت مشكلة، جرّب تاني بعد شوية.','Something went wrong, please try again.')}
 });
-function boot(){ST.set('ag-visits',(+ST.get('ag-visits')||0)+1);paintAll();paintFoot();if(ios&&!standalone()&&(+ST.get('ag-visits')||0)>=2)setTimeout(showBar,2500)}
+function boot(){ST.set('ag-visits',(+ST.get('ag-visits')||0)+1);paintAll();paintFoot();if(ios&&!standalone()&&(+ST.get('ag-visits')||0)>=2)setTimeout(showBar,2500);setTimeout(resync,3000)}
 document.addEventListener('ag:lang',()=>{paintAll();paintFoot();const b=document.getElementById('appBar');if(b){b.remove();showBar()}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

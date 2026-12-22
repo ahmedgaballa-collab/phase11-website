@@ -1,5 +1,5 @@
 /* ahmedgaballah.net — app service worker: fast repeat visits, offline fallback, notifications */
-const V = 'ag-v2';
+const V = 'ag-v3';
 const OFFLINE = '/offline.html';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll([OFFLINE, '/icon-192.png'])).then(() => self.skipWaiting()));
@@ -39,8 +39,6 @@ self.addEventListener('push', e => {
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   const url = new URL((e.notification.data && e.notification.data.url) || '/', location.origin).href;
-  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => {
-    for (const w of ws) if (w.url === url && 'focus' in w) return w.focus();
-    return clients.openWindow(url);
-  }));
+  // open through the app (Android routes in-scope URLs to the installed app) instead of focusing a browser tab
+  e.waitUntil(clients.openWindow(url));
 });

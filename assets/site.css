@@ -366,7 +366,8 @@ html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root
 .drawer{display:none}
 @media (max-width:1000px){
   header.open{background:var(--bg);border-color:var(--line)}
-  header.open .drawer{display:flex;flex-direction:column;padding:6px 16px 18px;gap:2px;border-top:1px solid var(--line)}
+  header.open .drawer{display:flex;flex-direction:column;padding:6px 16px calc(24px + env(safe-area-inset-bottom));gap:2px;border-top:1px solid var(--line);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  body:has(header.open) .mbar{display:none}
   .drawer a{padding:13px 6px;border-bottom:1px solid var(--line);font-size:16px}
   .drawer a:last-child{border-bottom:0}
   .drawer a.cur{color:var(--gold-ink)}
