@@ -1359,3 +1359,15 @@ form.done .done-box{display:flex;flex-direction:column;align-items:center;text-a
 dialog.ask.app-help{padding:22px;box-sizing:border-box}
 .app-help .dlg-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 @media (min-width:821px){.app-bar{display:none}}
+/* official notices on the news page (27 Dec 2026) */
+.nt-l{border-top:1px solid var(--line-2)}
+.nt{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:24px 0;border-bottom:1px solid var(--line-2)}
+.nt.has{grid-template-columns:minmax(0,1fr) 150px}
+.nt.hit{background:linear-gradient(90deg,transparent,var(--gold-soft),transparent)}
+.nt time{font-family:var(--f-num);font-size:13.5px;color:var(--muted)}
+.nt h3{font-size:19px;line-height:1.6;margin:2px 0 4px}
+.nt p{color:var(--muted);font-size:15.5px;max-width:760px}
+.nt-a{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-size:15px}.nt-a a{color:var(--gold-ink);text-decoration:underline;text-underline-offset:4px}
+.nt-i{display:block;height:130px;overflow:hidden;border-radius:10px;border:1px solid var(--line-2);background:#fff}.nt-i[hidden]{display:none}.nt-i img{width:100%;display:block}
+#ntM{margin-top:20px}
+@media (max-width:640px){.nt.has{grid-template-columns:minmax(0,1fr) 84px;gap:14px}.nt-i{height:96px}.nt h3{font-size:17.5px}}
