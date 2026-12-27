@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('ag-theme');if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('ag-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}if(localStorage.getItem('ag-seen'))document.documentElement.classList.add('seen');}catch(e){}})();</script>
-<link rel="stylesheet" href="assets/site.css?v=1798400454">
+<link rel="stylesheet" href="assets/site.css?v=1798401441">
 </head>
 <body class="sub" data-section="news">
 <div id="prog"></div><div id="glow"></div>
@@ -68,13 +68,13 @@
     <div class="legal"><span data-i18n="legal">الموقع مستقل وغير تابع لهيئة المجتمعات العمرانية الجديدة.</span><span><a href="privacy.html" data-en="Privacy policy">سياسة الخصوصية</a> · © 2026 Ahmed Gaballah</span></div>
   </div>
 </footer>
-<script src="assets/site.js?v=1798400454"></script>
+<script src="assets/site.js?v=1798401441"></script>
 <script>{const f=AG.$('#tabs');f.addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;AG.$$('#tabs .fchip').forEach(x=>x.classList.toggle('on',x===b));AG.$$('#nlist .n').forEach(n=>n.hidden=!!b.dataset.f&&n.dataset.cat!==b.dataset.f)})}</script><script>(()=>{const L=document.getElementById('ntL'),S=document.getElementById('notices'),M=document.getElementById('ntM');if(!L)return;
 const API='https://data.ahmedgaballah.net/',e=AG.esc,T=(a,b)=>document.documentElement.lang==='en'?b:a;let rows=[],all=false;
 const text=n=>{const t=(n.title||'').trim();let x=((n.body||'').length>(n.summary||'').length?n.body:n.summary)||'';x=x.replace(/\s+/g,' ').trim();if(x.startsWith(t))x=x.slice(t.length);return x.replace(n.news_date||'\0','').trim()};
 const safe=u=>/^https:\/\/lands\.nuca\.gov\.eg\//.test(u||'')?u:'';
 function paint(){L.innerHTML=(all?rows:rows.slice(0,4)).map(n=>{const x=text(n),u=safe(n.url),d=/تسليم/.test(n.title);
- return `<article class="nt" id="n${+n.nid}"><div class="nt-t"><time>${e(n.news_date||'')}</time><h3>${e(n.title)}</h3>${x.length>8?`<p>${e(x)}</p>`:''}<div class="nt-a">${d?`<a href="news-delivery-2027.html">${T('اعرف ميعاد قطعتك','Find your plot’s day')}</a>`:''}${u?`<a href="${e(u)}" target="_blank" rel="noopener">${T('التنويه الرسمي','Official notice')}</a>`:''}</div></div><a class="nt-i" hidden target="_blank" rel="noopener" href="${API}notice/${+n.nid}-1.jpg"><img alt="${e(n.title)}" src="${API}notice/${+n.nid}-1.jpg"></a></article>`}).join('');
+ return `<article class="nt" id="n${+n.nid}"><div class="nt-t"><time>${e(n.news_date||'')}</time><h3>${e(n.title)}</h3>${x.length>8?`<p>${e(x)}</p>`:''}<div class="nt-a">${d?`<a href="news-delivery-2027.html">${T('اعرف ميعاد قطعتك','Find your plot’s day')}</a>`:''}${u?`<a href="${e(u)}" target="_blank" rel="noopener">${T('التنويه الرسمي','Official notice')}</a>`:''}</div></div><a class="nt-i" hidden target="_blank" rel="noopener" href="${API}notice/${+n.nid}-1.jpg"><img alt="${e(n.title)}" src="${API}notice/${+n.nid}-1t.jpg"></a></article>`}).join('');
  L.querySelectorAll('.nt-i img').forEach(i=>{i.onload=()=>{i.parentNode.hidden=false;i.closest('.nt').classList.add('has')};i.onerror=()=>i.parentNode.remove()});
  M.hidden=all||rows.length<=4;S.hidden=!rows.length;
  const h=location.hash.match(/^#n(\d+)$/);if(h&&!paint.done){const t=document.getElementById('n'+h[1]);if(t){paint.done=1;t.scrollIntoView({block:'center'});t.classList.add('hit')}else if(!all&&rows.some(r=>r.nid==h[1])){all=true;paint()}}}
