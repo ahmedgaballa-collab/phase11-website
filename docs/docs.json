@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-02",
  "cats": [
   [
    "booklets",
@@ -151,6 +151,16 @@
    "date": "2026",
    "file": null,
    "link": "/maps"
+  },
+  {
+   "cat": "decisions",
+   "phase": "10",
+   "ar": "تعديل الردود لقطع العاشرة في القاهرة الجديدة",
+   "en": "Adjusted setbacks for Phase 10 plots in New Cairo",
+   "date": "ديسمبر 2026",
+   "file": null,
+   "link": "news-setbacks.html",
+   "note": "الجانبي 2.5 م والخلفي 4 م، بطلب للجهاز وبشروط"
   },
   {
    "cat": "decisions",
